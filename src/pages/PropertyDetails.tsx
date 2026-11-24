@@ -51,9 +51,12 @@ export default function PropertyDetails() {
 
         if (p && isMounted) {
           const listing = p.publicListingDetails || {};
-          const rawPhotos = (p.photos && p.photos.length > 0)
-            ? p.photos.map((item: any) => (typeof item === 'string' ? item : item.url)).filter(Boolean)
-            : [];
+          const photoList = (Array.isArray(p.photos) && p.photos.length > 0)
+            ? p.photos
+            : (Array.isArray(listing.photos) && listing.photos.length > 0)
+              ? listing.photos
+              : [];
+          const rawPhotos = photoList.map((item: any) => (typeof item === 'string' ? item : item?.url)).filter(Boolean);
           const images = rawPhotos.length > 0 ? rawPhotos : [
             'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&q=80',
             'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
