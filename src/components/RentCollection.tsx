@@ -166,7 +166,6 @@ export default function RentCollection() {
   const [includeRent, setIncludeRent] = useState(true);
   const [includeSecurity, setIncludeSecurity] = useState(true);
   const [includeMisc, setIncludeMisc] = useState(true);
-  const [selectedGateway, setSelectedGateway] = useState<'easebuzz' | 'razorpay'>('easebuzz');
 
   useEffect(() => {
     fetchDetails();
@@ -248,20 +247,6 @@ export default function RentCollection() {
     });
   };
 
-  const loadRazorpay = () => {
-    return new Promise((resolve) => {
-      if ((window as any).Razorpay) {
-        resolve(true);
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
-  };
-
   const handleCheckout = async () => {
     if (!data || calculateSelectedTotal() <= 0) {
       alert('Please select at least one unpaid item to proceed.');
@@ -272,98 +257,24 @@ export default function RentCollection() {
       setPaying(true);
 
       // Easebuzz Checkout Flow
-      if (selectedGateway === 'easebuzz') {
-        const isLoaded = await loadEasebuzz();
-        if (!isLoaded && !(window as any).EasebuzzCheckout) {
-          alert('Could not load Easebuzz payment gateway. Are you online?');
-          return;
-        }
-
-        const orderRes = await fetch(`${API_BASE}/tenants/rent-collections/${id}/checkout-order`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            gateway: 'easebuzz',
-            includeRent,
-            includeSecurityDeposit: includeSecurity,
-            includeMiscellaneous: includeMisc,
-          }),
-        });
-
-        const orderData = await orderRes.json();
-        if (!orderRes.ok) throw new Error(orderData.message || 'Easebuzz order creation failed');
-
-        launchEasebuzzCheckout(
-          {
-            key: orderData.key || orderData.keyId,
-            access_key: orderData.access_key,
-            env: orderData.env || 'test',
-            txnid: orderData.txnid || orderData.orderId,
-            amount: calculateSelectedTotal(),
-            is_sandbox: orderData.is_sandbox,
-          },
-          {
-            onSuccess: async (response_data: any) => {
-              try {
-                const verifyRes = await fetch(`${API_BASE}/tenants/rent-collections/${id}/verify-payment`, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    rentCollectionId: id,
-                    gateway: 'easebuzz',
-                    txnid: response_data.txnid || orderData.orderId,
-                    easebuzz_id: response_data.easebuzz_id,
-                    hash: response_data.hash,
-                    status: response_data.status,
-                    easebuzz_response: response_data,
-                    amountPaid: calculateSelectedTotal(),
-                    itemsPaid: {
-                      includeRent,
-                      includeSecurityDeposit: includeSecurity,
-                      includeMiscellaneous: includeMisc,
-                    },
-                  }),
-                });
-
-                if (!verifyRes.ok) {
-                  alert('Payment recorded on gateway, but verification failed. Please contact your PG manager.');
-                  return;
-                }
-
-                await fetchDetails();
-              } catch (err: any) {
-                alert(`Error recording payment: ${err.message}`);
-              }
-            },
-            onFailure: (response_data: any) => {
-              alert(`Easebuzz payment was not completed: ${response_data.error_Message || response_data.status || 'Cancelled'}`);
-            },
-          }
-        );
+      const isLoaded = await loadEasebuzz();
+      if (!isLoaded && !(window as any).EasebuzzCheckout) {
+        alert('Could not load Easebuzz payment gateway. Are you online?');
         return;
       }
 
-      // Razorpay Checkout Flow
-      const isLoaded = await loadRazorpay();
-      if (!isLoaded) {
-        alert('Could not load payment gateway. Are you online?');
-        return;
-      }
-
-      // If demo mode, simulate success
       if (effectiveId.startsWith('demo')) {
-        alert('Demo Payment Gateway Mode: In live mode, this connects to Razorpay and issues an instant receipt.');
+        alert('Demo Payment Gateway Mode: In live mode, this connects to Easebuzz and issues an instant receipt.');
         setUtrSubmitted(true);
-        setUtrNumber('DEMO-RZP-PAY-123456');
+        setUtrNumber('DEMO-EBZ-PAY-123456');
         return;
       }
 
-      // 1. Create Order
       const orderRes = await fetch(`${API_BASE}/tenants/rent-collections/${effectiveId}/checkout-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          gateway: 'razorpay',
+          gateway: 'easebuzz',
           includeRent,
           includeSecurityDeposit: includeSecurity,
           includeMiscellaneous: includeMisc,
@@ -371,59 +282,55 @@ export default function RentCollection() {
       });
 
       const orderData = await orderRes.json();
-      if (!orderRes.ok) throw new Error(orderData.message || 'Order creation failed');
+      if (!orderRes.ok) throw new Error(orderData.message || 'Easebuzz order creation failed');
 
-      // 2. Open Razorpay Modal
-      const options = {
-        key: orderData.keyId,
-        amount: orderData.amount,
-        currency: orderData.currency || 'INR',
-        name: data.property.name,
-        description: `Rent & Dues for ${data.period.label} (Room ${data.tenant?.roomNumber || '—'})`,
-        order_id: orderData.orderId,
-        prefill: {
-          name: data.tenant?.name || 'Tenant',
-          contact: cleanIdentifier(data.tenant?.phone),
-          email: data.tenant?.email || '',
+      launchEasebuzzCheckout(
+        {
+          key: orderData.key || orderData.keyId,
+          access_key: orderData.access_key,
+          env: orderData.env || 'prod',
+          txnid: orderData.txnid || orderData.orderId,
+          amount: calculateSelectedTotal(),
+          is_sandbox: orderData.is_sandbox,
         },
-        theme: {
-          color: '#008080',
-        },
-        handler: async (response: any) => {
-          try {
-            const verifyRes = await fetch(`${API_BASE}/tenants/rent-collections/verify-payment`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                rentCollectionId: effectiveId || id,
-                gateway: 'razorpay',
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                amountPaid: calculateSelectedTotal(),
-                itemsPaid: {
-                  includeRent,
-                  includeSecurityDeposit,
-                  includeSecurity,
-                  includeMiscellaneous: includeMisc,
-                },
-              }),
-            });
+        {
+          onSuccess: async (response_data: any) => {
+            try {
+              const verifyRes = await fetch(`${API_BASE}/tenants/rent-collections/${effectiveId}/verify-payment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  rentCollectionId: effectiveId,
+                  gateway: 'easebuzz',
+                  txnid: response_data.txnid || orderData.orderId,
+                  easebuzz_id: response_data.easebuzz_id,
+                  hash: response_data.hash,
+                  status: response_data.status,
+                  easebuzz_response: response_data,
+                  amountPaid: calculateSelectedTotal(),
+                  itemsPaid: {
+                    includeRent,
+                    includeSecurityDeposit: includeSecurity,
+                    includeMiscellaneous: includeMisc,
+                  },
+                }),
+              });
 
-            if (!verifyRes.ok) {
-              alert('Payment recorded on gateway, but verification failed. Please contact your PG manager.');
-              return;
+              if (!verifyRes.ok) {
+                alert('Payment recorded on gateway, but verification failed. Please contact your PG manager.');
+                return;
+              }
+
+              await fetchDetails();
+            } catch (err: any) {
+              alert(`Error recording payment: ${err.message}`);
             }
-
-            await fetchDetails();
-          } catch (err: any) {
-            alert(`Error recording payment: ${err.message}`);
-          }
-        },
-      };
-
-      const rzp = new (window as any).Razorpay(options);
-      rzp.open();
+          },
+          onFailure: (response_data: any) => {
+            alert(`Easebuzz payment was not completed: ${response_data.error_Message || response_data.status || 'Cancelled'}`);
+          },
+        }
+      );
     } catch (err: any) {
       alert(`Payment checkout failed: ${err.message}`);
     } finally {
@@ -927,7 +834,7 @@ export default function RentCollection() {
                 </div>
               )}
 
-              {/* TAB 3: Cards & Netbanking via Razorpay */}
+              {/* TAB 3: Cards, UPI & Netbanking via Easebuzz */}
               {paymentMethodTab === 'card' && (
                 <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
@@ -936,50 +843,13 @@ export default function RentCollection() {
                         Online Payment Gateway
                       </h4>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        Credit/Debit Cards, UPI, Netbanking, or EMIs.
+                        Credit/Debit Cards, UPI, Netbanking, or Wallets.
                       </p>
                     </div>
                     <div className="flex items-center gap-1">
                       <span className="text-[10px] font-bold text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded">
                         Visa / MC / RuPay / UPI
                       </span>
-                    </div>
-                  </div>
-
-                  {/* Payment Gateway Selector */}
-                  <div className="p-3 bg-white rounded-xl border border-slate-200">
-                    <div className="text-xs font-bold text-slate-700 mb-2">Select Payment Gateway:</div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedGateway('easebuzz')}
-                        className={`p-2.5 rounded-lg border text-left flex items-center justify-between text-xs font-bold transition cursor-pointer ${
-                          selectedGateway === 'easebuzz'
-                            ? 'border-teal-600 bg-teal-50 text-teal-800 ring-2 ring-teal-600/30'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
-                          <span>Easebuzz</span>
-                        </div>
-                        <span className="text-[10px] text-slate-400 font-normal">Fast UPI / Card</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedGateway('razorpay')}
-                        className={`p-2.5 rounded-lg border text-left flex items-center justify-between text-xs font-bold transition cursor-pointer ${
-                          selectedGateway === 'razorpay'
-                            ? 'border-blue-600 bg-blue-50 text-blue-800 ring-2 ring-blue-600/30'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                          <span>Razorpay</span>
-                        </div>
-                        <span className="text-[10px] text-slate-400 font-normal">All Options</span>
-                      </button>
                     </div>
                   </div>
 
@@ -992,12 +862,12 @@ export default function RentCollection() {
                     {paying ? (
                       <>
                         <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        <span>Opening {selectedGateway === 'easebuzz' ? 'Easebuzz' : 'Razorpay'}...</span>
+                        <span>Opening Easebuzz...</span>
                       </>
                     ) : (
                       <>
                         <CreditCard className="w-4 h-4" />
-                        <span>Pay ₹{payableTotal.toLocaleString('en-IN')} via {selectedGateway === 'easebuzz' ? 'Easebuzz ⚡' : 'Razorpay 💳'}</span>
+                        <span>Pay ₹{payableTotal.toLocaleString('en-IN')} via Easebuzz ⚡</span>
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
