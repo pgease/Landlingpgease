@@ -98,7 +98,7 @@ export default function SolutionSection() {
               Everything a PG &amp; Hostel Owner Needs
             </h2>
             <p className="text-base sm:text-lg text-slate-600">
-              Run your PG business like a business, not a headache — all in one dedicated system.
+              Run your PG business like a business, not a headache — with one system built dedicatedly for PGs &amp; hostels.
             </p>
           </div>
 

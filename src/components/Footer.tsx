@@ -1,4 +1,4 @@
-import { Mail, Instagram, Linkedin, Phone } from 'lucide-react';
+import { Mail, Instagram, Linkedin, Phone, MapPin, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -30,14 +30,57 @@ const socialLinks = [
   },
 ];
 
-export default function Footer() {
-  return (
-    <footer className="bg-slate-900 text-white pt-16 pb-8 border-t border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
+const linkGroups: { title: string; links: { label: string; to?: string; href?: string; external?: boolean; highlight?: boolean }[] }[] = [
+  {
+    title: 'Explore PGs',
+    links: [
+      { label: 'Find Properties', to: '/find-properties' },
+      { label: 'PGs in Noida', to: '/find-properties?city=Noida' },
+      { label: 'PGs in Gurugram', to: '/find-properties?city=Gurgaon' },
+      { label: 'PGs in Delhi', to: '/find-properties?city=Delhi' },
+    ],
+  },
+  {
+    title: 'Product',
+    links: [
+      { label: 'Features', href: '/#features' },
+      { label: 'Pricing', href: '/#pricing' },
+      { label: 'Interactive Demo', to: '/demo' },
+      { label: 'List Your Property', to: '/list-your-property', highlight: true },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Careers', to: '/careers' },
+      { label: 'Blog', to: '/blog' },
+      { label: 'Owner Login', href: 'https://app.pgease.com/', external: true },
+      { label: 'Contact', to: '/contact' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', to: '/privacy-policy' },
+      { label: 'Refund & Cancellation', to: '/refund-policy' },
+      { label: 'Delete Account', to: '/delete-account' },
+    ],
+  },
+];
 
-          {/* Brand Column (spans 2) */}
-          <div className="col-span-2 space-y-4">
+export default function Footer() {
+  const linkClass = (highlight?: boolean) =>
+    highlight
+      ? 'text-brand-400 hover:text-brand-300 font-medium transition-colors'
+      : 'text-slate-400 hover:text-white transition-colors';
+
+  return (
+    <footer className="bg-slate-900 text-white pt-14 md:pt-16 border-t border-slate-800/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top: brand + link columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-10">
+          {/* Brand */}
+          <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block" aria-label="PG Ease Home">
               <img
                 src="/assets/pgease-full-brand-logo.png"
@@ -45,51 +88,10 @@ export default function Footer() {
                 className="h-9 lg:h-10 w-auto"
               />
             </Link>
-
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              The modern digital operating platform for PG owners and verified stay discovery across Delhi NCR.
+              India&apos;s dedicated PG &amp; hostel management software, made only for PG and hostel owners.
             </p>
-
-            {/* Direct Contact Info */}
-            <div className="flex flex-col gap-2.5 pt-1 text-sm">
-              <p className="text-slate-300 leading-relaxed">
-                PG EASE SOLUTIONS
-                <br />
-                4/173, G.F., Shri Radha City 167,
-                <br />
-                Mathura, Uttar Pradesh – 281004
-                <br />
-                GSTIN: 09DNXPG0017E1Z1
-              </p>
-              <a
-                href="mailto:support@pgease.in"
-                className="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 transition-colors"
-              >
-                <Mail className="h-4 w-4 shrink-0" />
-                <span>support@pgease.in</span>
-              </a>
-
-              <a
-                href="tel:+917701953356"
-                className="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 transition-colors"
-              >
-                <Phone className="h-4 w-4 shrink-0" />
-                <span>+91 77019 53356</span>
-              </a>
-
-              <a
-                href="https://wa.me/917701953356"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors"
-              >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                <span>+91 77019 53356 (WhatsApp)</span>
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex gap-2.5 pt-2">
+            <div className="flex gap-2.5 pt-1">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -98,7 +100,7 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all"
+                    className="w-9 h-9 bg-slate-800 hover:bg-[#008080] rounded-lg flex items-center justify-center text-slate-300 hover:text-white transition-all"
                     aria-label={social.label}
                   >
                     <Icon className="h-4 w-4" />
@@ -108,125 +110,85 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Explore PGs */}
-          <div>
-            <h3 className="font-semibold text-white text-sm mb-4">Explore PGs</h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <Link to="/find-properties" className="hover:text-white transition-colors">
-                  Find Properties
-                </Link>
-              </li>
-              <li>
-                <Link to="/find-properties?city=Noida" className="hover:text-white transition-colors">
-                  PGs in Noida
-                </Link>
-              </li>
-              <li>
-                <Link to="/find-properties?city=Gurgaon" className="hover:text-white transition-colors">
-                  PGs in Gurugram
-                </Link>
-              </li>
-              <li>
-                <Link to="/find-properties?city=Delhi" className="hover:text-white transition-colors">
-                  PGs in Delhi
-                </Link>
-              </li>
-            </ul>
+          {/* Link columns */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+            {linkGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="font-semibold text-white text-sm mb-4">{group.title}</h3>
+                <ul className="space-y-2.5 text-sm">
+                  {group.links.map((l) => (
+                    <li key={l.label}>
+                      {l.to ? (
+                        <Link to={l.to} className={linkClass(l.highlight)}>
+                          {l.label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={l.href}
+                          className={linkClass(l.highlight)}
+                          {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
+                          {l.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-
-          {/* Product */}
-          <div>
-            <h3 className="font-semibold text-white text-sm mb-4">Product</h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <a href="/#features" className="hover:text-white transition-colors">
-                  Features
-                </a>
-              </li>
-              <li>
-                <a href="/#pricing" className="hover:text-white transition-colors">
-                  Pricing
-                </a>
-              </li>
-              <li>
-                <Link to="/demo" className="hover:text-white transition-colors">
-                  Interactive Demo
-                </Link>
-              </li>
-              <li>
-                <Link to="/list-your-property" className="text-brand-400 hover:text-brand-300 font-medium transition-colors">
-                  List Your Property
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="font-semibold text-white text-sm mb-4">Company</h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <Link to="/careers" className="hover:text-white transition-colors">
-                  Careers
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="hover:text-white transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://app.pgease.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Owner Login
-                </a>
-              </li>
-              <li>
-                <a href="mailto:support@pgease.in" className="hover:text-white transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h3 className="font-semibold text-white text-sm mb-4">Legal</h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <Link to="/privacy-policy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/refund-policy" className="hover:text-white transition-colors">
-                  Refund &amp; Cancellation
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link to="/delete-account" className="hover:text-white transition-colors">
-                  Delete Account
-                </Link>
-              </li>
-            </ul>
-          </div>
-
         </div>
 
-        {/* Bottom Footer */}
-        <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
-          <p>&copy; {new Date().getFullYear()} PG Ease Solutions Pvt Ltd. All rights reserved.</p>
-          <p>Made specially for Indian PG & Hostel owners.</p>
+        {/* Contact row — spans full width so both sides stay balanced */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pb-10">
+          <div className="flex items-start gap-3 rounded-xl bg-slate-800/50 border border-slate-800 px-4 py-3">
+            <MapPin className="h-4 w-4 mt-0.5 text-brand-400 shrink-0" />
+            <p className="text-xs text-slate-300 leading-relaxed">
+              <span className="font-semibold text-white">PG Ease Solutions</span>
+              <br />
+              4/173, G.F., Shri Radha City 167, Mathura, Uttar Pradesh – 281004
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-xl bg-slate-800/50 border border-slate-800 px-4 py-3">
+            <FileText className="h-4 w-4 mt-0.5 text-brand-400 shrink-0" />
+            <p className="text-xs text-slate-300 leading-relaxed">
+              <span className="font-semibold text-white">GSTIN</span>
+              <br />
+              09DNXPG0017E1Z1
+            </p>
+          </div>
+          <a
+            href="mailto:support@pgease.in"
+            className="flex items-start gap-3 rounded-xl bg-slate-800/50 border border-slate-800 hover:border-brand-500/60 px-4 py-3 transition-colors"
+          >
+            <Mail className="h-4 w-4 mt-0.5 text-brand-400 shrink-0" />
+            <p className="text-xs text-slate-300 leading-relaxed">
+              <span className="font-semibold text-white">Email us</span>
+              <br />
+              support@pgease.in
+            </p>
+          </a>
+          <a
+            href="https://wa.me/917701953356"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-3 rounded-xl bg-slate-800/50 border border-slate-800 hover:border-emerald-500/60 px-4 py-3 transition-colors"
+          >
+            <Phone className="h-4 w-4 mt-0.5 text-emerald-400 shrink-0" />
+            <p className="text-xs text-slate-300 leading-relaxed">
+              <span className="font-semibold text-white">Call / WhatsApp</span>
+              <br />
+              +91 77019 53356
+            </p>
+          </a>
+        </div>
+      </div>
+
+      {/* Slim bottom bar */}
+      <div className="border-t border-slate-800 bg-slate-950/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-slate-500 text-xs text-center">
+          <p>&copy; {new Date().getFullYear()} PG Ease Solutions. All rights reserved.</p>
+          <p>Built dedicatedly for Indian PG &amp; hostel owners.</p>
         </div>
       </div>
     </footer>

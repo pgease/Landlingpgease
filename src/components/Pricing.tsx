@@ -87,7 +87,7 @@ export default function Pricing({ onBookDemo }: PricingProps = {}) {
           <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-3">Pricing</p>
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">One simple plan. Free for tenants.</h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            {catalog.name} is priced per bed (+18% GST). Tenants never pay PG Ease.
+            One dedicated plan for PG &amp; hostel owners, priced per bed (+18% GST). Tenants never pay PG Ease.
           </p>
         </div>
 

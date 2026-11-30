@@ -1984,7 +1984,7 @@ export default function TenantOnboarding() {
               </p>
             </div>
             <p className="text-[11px] text-slate-400">
-              © {new Date().getFullYear()} PG Ease Technologies Private Limited. All rights reserved.
+              © {new Date().getFullYear()} PG Ease Solutions. All rights reserved.
             </p>
           </div>
         </div>

@@ -14,20 +14,21 @@ export default function Hero({ onBookDemo }: HeroProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left — Copy */}
-          <div className="col-span-1 lg:col-span-7 max-w-2xl min-w-0">
+          <div className="col-span-1 lg:col-span-7 max-w-[44rem] min-w-0">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#008080] text-xs font-semibold mb-5 tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-[#008080] animate-pulse" />
               Just launched · Only for PGs &amp; Hostels
             </div>
 
             {/* Fallback headline: "India's dedicated PG & hostel management software" */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 leading-[1.15] tracking-tight mb-4">
-              India&apos;s first &amp; only PG and{' '}
-              <span className="gradient-text">Hostel Management Software</span>
+            <h1 className="text-[1.85rem] sm:text-4xl lg:text-[2.3rem] xl:text-[2.55rem] font-extrabold text-slate-900 leading-[1.2] tracking-tight mb-5">
+              India&apos;s first &amp; only <span className="gradient-text">dedicated</span>
+              <br className="hidden sm:block" />{' '}
+              PG &amp; Hostel Management Software
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-2.5 max-w-xl">
-              Made dedicatedly for PG &amp; hostel owners — not rentals, apartments, hotels or guest houses.
+              Built dedicatedly for PG &amp; hostel owners — not for rentals, apartments, hotels or guest houses.
             </p>
             <p className="text-sm sm:text-base font-semibold text-[#008080] mb-6">
               Run your PG business like a business, not a headache.
