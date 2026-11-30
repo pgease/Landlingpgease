@@ -67,7 +67,7 @@ The Satya Niketan disaster served as an immediate inflection point for authoriti
 1. **Mandatory Structural Audit Notices**: Over 300 PGs in South Campus (Satya Niketan, Anand Niketan, Moti Bagh) and North Campus (Kamla Nagar, Vijay Nagar, Hudson Lane) were served show-cause notices demanding certified structural stability audits by registered civil engineers.
 2. **Ceiling on Bed Density**: Authorities mandated minimum carpet area per bed (at least 60 sq. ft. per occupant) to eliminate illegal overcrowding.
 3. **Fire Safety & Multiple Exit Protocols**: PGs hosting more than 10 residents are now legally mandated to provide secondary fire escape stairways, unobstructed corridors, and inspected fire extinguishers.
-4. **Digitized Tenant KYC & Police Verification**: Landlords must maintain verified digital records of every resident, preventing the fly-by-night operator model.
+4. **Digitized Tenant Aadhaar Verification (KYC)**: Landlords must maintain verified digital records of every resident, preventing the fly-by-night operator model.
 
 ---
 
@@ -81,7 +81,7 @@ As an ethical PG owner or operator, occupant safety is your foremost legal and m
 | **Fire Safety Equipment Inspection** | Every 6 Months | Certified Fire Safety Inspector |
 | **Electrical Load & Wiring Audit** | Annual (Before Summer AC Peak) | Licensed Electrical Contractor |
 | **Water Quality & Tank Sanitization** | Quarterly | Certified Testing Lab |
-| **Digital Tenant Police Verification** | Mandatory within 7 days of move-in | Local Police Portal / e-Verification |
+| **Digital Tenant Aadhaar KYC** | Mandatory within 7 days of move-in | DigiLocker Aadhaar Verification |
 
 ---
 
@@ -91,7 +91,7 @@ Managing physical records, building permits, safety certificates, and tenant doc
 
 **PG Ease** solves this directly:
 - **Centralized Document Vault**: Store structural NOCs, fire audit reports, and municipal permits in a secure cloud repository with automated expiration alerts.
-- **Automated Tenant Police Verification**: Instantly initiate digital KYC & Aadhaar-verified identity checks for every incoming student right from their smartphone.
+- **Automated Tenant Aadhaar Verification (KYC)**: Instantly initiate digital KYC & Aadhaar-verified identity checks for every incoming student right from their smartphone.
 - **Occupancy & Bed Tracking**: Prevent inadvertent over-allocation with automated room capacity locks that adhere to municipal carpet area guidelines.
 - **Incident & Emergency Management**: One-click broadcast system to alert all building occupants during any building or weather emergency.
 
@@ -106,11 +106,11 @@ By adopting professional property management tools, verifying building health, a
   },
   {
     id: 'blog-2',
-    slug: 'what-documents-do-you-need-for-tenant-police-verification',
-    title: 'What Documents Do You Need for Tenant Police Verification?',
+    slug: 'what-documents-do-you-need-for-tenant-aadhaar-kyc',
+    title: 'What Documents Do You Need for Tenant Aadhaar Verification (KYC)?',
     category: 'Legal',
     excerpt:
-      'Tenant police verification is mandatory in almost all major Indian cities. Here is a definitive checklist of documents, portal links, and the step-by-step submission procedure for landlords and tenants.',
+      'Digital tenant Aadhaar verification (KYC) helps PG & hostel owners verify resident identity before move-in. Here is a practical checklist of documents and digital rent agreement steps.',
     coverImage:
       'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80',
     author: {
@@ -121,11 +121,11 @@ By adopting professional property management tools, verifying building health, a
     },
     publishDate: '10 Sept 2024',
     readTime: '5 min read',
-    tags: ['Police Verification', 'Tenant Safety', 'Legal Compliance'],
+    tags: ['Aadhaar KYC', 'Tenant Safety', 'Digital Agreements'],
     content: `
-## Why Police Verification Cannot Be Skipped
+## Why Aadhaar Verification (KYC) Matters
 
-In cities like Delhi, Noida, Gurugram, Bengaluru, and Pune, failing to complete tenant police verification is a punishable offense under **Section 188 of the Indian Penal Code (IPC)**. It protects property owners against criminal liability and guarantees community safety.
+In cities like Delhi, Noida, Gurugram, Bengaluru, and Pune, verifying tenant identity before move-in protects PG & hostel owners and builds trust. PG Ease provides DigiLocker Aadhaar verification (KYC) and digital rent agreements directly from your dashboard.
 
 ### Required Documents Checklist
 1. **Government Identity Proof**: Aadhaar Card, Passport, Voter ID, or Driving License.

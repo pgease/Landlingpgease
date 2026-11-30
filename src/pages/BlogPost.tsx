@@ -260,7 +260,7 @@ export default function BlogPost() {
                     Are Your Properties 100% Audit-Ready?
                   </h3>
                   <p className="text-teal-100 text-sm leading-relaxed mb-5">
-                    PG Ease helps property owners digitize police verifications, track floor structural limits, and keep building NOCs updated. Avoid heavy municipal fines and secure your tenants today.
+                    PG Ease helps PG &amp; hostel owners digitize Aadhaar verification (KYC), digital rent agreements, and daily tenant records in one place.
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
                     <Link

@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import TrustSignals from './components/TrustSignals';
 import ProblemSection from './components/ProblemSection';
 import SolutionSection from './components/SolutionSection';
+import ProductScreenshots from './components/ProductScreenshots';
 import MobileApp from './components/MobileApp';
 import HowItWorks from './components/HowItWorks';
 import Pricing from './components/Pricing';
@@ -55,6 +56,7 @@ function Home() {
         <FeaturedPropertiesSection />
         <ProblemSection />
         <SolutionSection />
+        <ProductScreenshots />
         <MobileApp />
         <HowItWorks />
         <Pricing onBookDemo={() => setIsDemoOpen(true)} />

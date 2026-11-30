@@ -25,8 +25,7 @@ export default function FinalCTA({ onBookDemo }: FinalCTAProps) {
         </h2>
 
         <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
-          Join 500+ PG owners who switched to PG Ease and saved hours every week.
-          Start managing your PG digitally — for free.
+          Just launched — built with PG owners, for PG owners. Switch from WhatsApp and notebooks to dedicated PG &amp; hostel software.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -34,7 +33,7 @@ export default function FinalCTA({ onBookDemo }: FinalCTAProps) {
             href="#pricing"
             className="inline-flex justify-center items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-brand-500 transition-all shadow-lg shadow-brand-600/30"
           >
-            Start Free
+            Get Started
             <ArrowRight className="h-5 w-5" />
           </a>
           <button

@@ -360,7 +360,7 @@ const discoveryQuestions: DiscoveryQuestion[] = [
         issues: [
           'Manual unit subtraction on paper causes frequent disputes and tenant mistrust',
           'Arguments during checkout when tenant questions meter calculations',
-          'Calculating unit differences for 50+ beds wastes hours every month',
+          'Calculating unit differences for multiple beds wastes hours every month',
         ],
         solutions: [
           'Enter previous meter number and new meter number, set per-unit rate',
@@ -1575,7 +1575,7 @@ export default function DemoDeck() {
                 </div>
 
                 <div className="bg-white/10 rounded-2xl p-4 border border-white/15 space-y-1">
-                  <span className="text-red-200 text-xs block">Deposit Disputes & Police Fines:</span>
+                  <span className="text-red-200 text-xs block">Deposit Disputes & Legal Disputes:</span>
                   <strong className="text-2xl font-black text-amber-300">₹65,000</strong>
                 </div>
               </div>
@@ -1602,7 +1602,7 @@ export default function DemoDeck() {
                       No Tenant KYC
                     </h4>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Can lead to serious legal and police issues. Zero recovery if tenant has unpaid rent, damages property, or does anything wrong.
+                      Can lead to serious legal and legal issues. Zero recovery if tenant has unpaid rent, damages property, or does anything wrong.
                     </p>
                   </div>
                 </div>
@@ -1615,7 +1615,7 @@ export default function DemoDeck() {
                       No Rent Agreement
                     </h4>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Can lead to police or legal disputes. Without a signed agreement, tenants can fight over lock-in rules, notice period dates, joining dates, and house rules.
+                      Can lead to legal disputes. Without a signed agreement, tenants can fight over lock-in rules, notice period dates, joining dates, and house rules.
                     </p>
                   </div>
                 </div>
@@ -1799,12 +1799,12 @@ export default function DemoDeck() {
 
             {/* 2 SAAS PRICING CARDS (BALANCED HEIGHTS, MODERN TYPOGRAPHY & HIGH-CONVERTING CTAS) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
-              {/* 1. Lite Plan (RECOMMENDED WITH 45-DAY FREE TRIAL CORNER RIBBON) */}
+              {/* 1. Lite Plan (RECOMMENDED WITH Launch Plan CORNER RIBBON) */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#008080] shadow-xl relative flex flex-col justify-between space-y-6 overflow-hidden ring-4 ring-teal-500/10">
-                {/* DIAGONAL CORNER RIBBON: 45-DAY FREE TRIAL */}
+                {/* DIAGONAL CORNER RIBBON: Launch Plan */}
                 <div className="absolute top-0 right-0 w-40 h-40 overflow-hidden pointer-events-none z-10">
                   <div className="absolute transform rotate-45 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white font-black text-[10px] tracking-wider uppercase py-1.5 right-[-40px] top-[28px] w-[170px] text-center shadow-md">
-                    🎁 45-Day Trial
+                    🎁 Launch Plan
                   </div>
                 </div>
 
@@ -1812,7 +1812,7 @@ export default function DemoDeck() {
                   {/* Card Header */}
                   <div className="space-y-1.5">
                     <span className="text-[11px] font-black uppercase tracking-wider text-white bg-[#008080] px-3 py-1 rounded-full inline-block shadow-xs">
-                      ⭐ 45-Day Free Trial Included
+                      ⭐ Launch Plan Included
                     </span>
                     <h3 className="text-2xl font-extrabold text-[#013a3c] tracking-tight">
                       Lite Plan
@@ -1825,7 +1825,7 @@ export default function DemoDeck() {
                   {/* Pricing Display with Dynamic Calculation */}
                   <div className="bg-gradient-to-br from-teal-50/90 to-emerald-50/70 rounded-2xl p-4 border border-teal-200 space-y-2.5">
                     <div className="flex items-baseline gap-2">
-                      <span className="line-through text-slate-400 text-sm font-bold">₹49</span>
+                      <span className="line-through text-slate-400 text-sm font-bold">₹29</span>
                       <span className="text-4xl font-black text-[#008080] tracking-tight">
                         ₹29
                       </span>
@@ -1853,7 +1853,7 @@ export default function DemoDeck() {
                     <ul className="space-y-2.5 text-xs text-slate-700">
                       <li className="flex items-start gap-2.5 font-bold text-slate-900">
                         <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span><strong>45-Day Free Trial</strong> on initial signup (₹0 upfront)</span>
+                        <span><strong>Launch Plan</strong> on initial signup (₹0 upfront)</span>
                       </li>
                       <li className="flex items-start gap-2.5 font-bold text-slate-900">
                         <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
@@ -1886,7 +1886,7 @@ export default function DemoDeck() {
                 {/* Card Footer CTA */}
                 <div className="pt-4 border-t border-teal-100 space-y-2">
                   <div className="w-full text-center py-3.5 px-4 rounded-xl font-extrabold text-xs bg-[#008080] text-white shadow-sm flex items-center justify-center gap-1.5 hover:bg-[#007070] transition-colors cursor-pointer">
-                    <span>Claim 45-Day Free Trial</span>
+                    <span>Claim Launch Plan</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                   <p className="text-[11px] text-center text-teal-700 font-semibold">
@@ -1916,7 +1916,7 @@ export default function DemoDeck() {
                     <div className="flex items-baseline gap-2">
                       <span className="line-through text-teal-300/60 text-sm font-bold">₹79</span>
                       <span className="text-4xl font-black text-white tracking-tight">
-                        ₹49
+                        ₹29
                       </span>
                       <span className="text-xs font-bold text-teal-200">/ bed / month</span>
                     </div>
@@ -1998,12 +1998,12 @@ export default function DemoDeck() {
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
                       <th className="py-3.5 px-4 font-bold text-slate-900 w-1/2">Feature / Capability</th>
                       <th className="py-3.5 px-4 font-bold text-center w-1/4 bg-teal-50/70 text-[#008080]">Lite Plan (₹29/bed)</th>
-                      <th className="py-3.5 px-4 font-bold text-center w-1/4 bg-[#00595c] text-white">Pro Plan (₹49/bed)</th>
+                      <th className="py-3.5 px-4 font-bold text-center w-1/4 bg-[#00595c] text-white">Pro Plan (₹29/bed)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200">
                     <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">45-Day Free Trial</td>
+                      <td className="py-3 px-4 font-semibold text-slate-800">Launch Plan</td>
                       <td className="py-3 px-4 text-center font-bold text-emerald-600 bg-teal-50/30">✅ Included on Signup</td>
                       <td className="py-3 px-4 text-center font-bold text-slate-500">Paid Direct Activation</td>
                     </tr>

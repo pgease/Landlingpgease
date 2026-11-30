@@ -3,8 +3,8 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'What is the best PG management system in India?',
-    answer: 'PG Ease is among the best PG management systems in India. It offers tenant management, automated rent collection, complaint tracking, staff roles, real-time dashboard and multi-property support—all in one app. Trusted by 100+ PG owners across Pune, Bangalore and Hyderabad.',
+    question: 'Who is PG Ease built for?',
+    answer: 'PG Ease is built exclusively for PG and hostel owners — not for rentals, apartments, hotels or guest houses. It covers rent collection, tenant onboarding, Aadhaar verification (KYC), digital rent agreements, rooms & bed occupancy, expenses, and complaints.',
   },
   {
     question: 'How to manage PG rent digitally?',

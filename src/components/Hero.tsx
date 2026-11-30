@@ -17,17 +17,17 @@ export default function Hero({ onBookDemo }: HeroProps) {
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold mb-6 tracking-wide uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse" />
-              Delhi NCR's Leading PG Platform
+              Just Launched — Built for PG &amp; Hostel Owners
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-6 text-balance">
-              Run Your PG Like a Business.{' '}
-              <span className="gradient-text">Not a Headache.</span>
+              India&apos;s Dedicated{' '}
+              <span className="gradient-text">PG &amp; Hostel Management</span> Software.
             </h1>
 
             <p className="text-lg text-slate-600 leading-relaxed mb-8 max-w-lg">
-              PG Ease helps PG owners manage tenants, beds, rent and operations
-              in one simple platform, while helping tenants discover verified stays with zero brokerage.
+              Made only for PG and hostel owners — not for rentals, apartments, hotels or guest houses.
+              Manage rent, beds, Aadhaar verification (KYC), and digital rent agreements in one place.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
@@ -74,11 +74,11 @@ export default function Hero({ onBookDemo }: HeroProps) {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5 font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-lg">
-                ✨ 45-Day Free Pro Trial from Day of Sign Up
+                ₹29/bed/month • Free for Tenants
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Private PG Group Chat • Zero setup fee • No card required</span>
+                <span>Aadhaar KYC &amp; Digital Rent Agreements • Zero brokerage</span>
               </span>
             </div>
           </div>

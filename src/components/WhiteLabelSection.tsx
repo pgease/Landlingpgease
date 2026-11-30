@@ -49,7 +49,7 @@ export default function WhiteLabelSection({ onBookDemo }: WhiteLabelSectionProps
       icon: Building2,
       title: 'Multi-Branch Enterprise Suite',
       description:
-        'Unified dashboard for managing 2 to 50+ properties with role-based access for area managers, wardens, and accountants.',
+        'Unified dashboard for managing multiple PG & hostel properties with role-based access for managers, wardens, and accountants.',
     },
     {
       icon: Palette,
@@ -262,7 +262,7 @@ export default function WhiteLabelSection({ onBookDemo }: WhiteLabelSectionProps
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="text-xs text-slate-400">Starting from 50+ beds</span>
+            <span className="text-xs text-slate-400">Custom plans for multi-PG operators</span>
             <button
               onClick={onBookDemo}
               className="text-xs font-bold text-brand-400 hover:text-brand-300 underline underline-offset-4"
