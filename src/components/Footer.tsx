@@ -55,9 +55,9 @@ export default function Footer() {
               <p className="text-slate-300 leading-relaxed">
                 PG EASE SOLUTIONS
                 <br />
-                19/6, Moulsiri Road, Shipra Suncity,
+                4/173, G.F., Shri Radha City 167,
                 <br />
-                Ghaziabad, Uttar Pradesh, 201014
+                Mathura, Uttar Pradesh – 281004
                 <br />
                 GSTIN: 09DNXPG0017E1Z1
               </p>
@@ -199,18 +199,23 @@ export default function Footer() {
             <h3 className="font-semibold text-white text-sm mb-4">Legal</h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link to="/privacy" className="hover:text-white transition-colors">
+                <Link to="/privacy-policy" className="hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
+                <Link to="/refund-policy" className="hover:text-white transition-colors">
+                  Refund &amp; Cancellation
                 </Link>
               </li>
               <li>
-                <Link to="/refund-policy" className="hover:text-white transition-colors">
-                  Refund Policy
+                <Link to="/contact" className="hover:text-white transition-colors">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link to="/delete-account" className="hover:text-white transition-colors">
+                  Delete Account
                 </Link>
               </li>
             </ul>

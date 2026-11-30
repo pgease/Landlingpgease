@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -11,9 +11,6 @@ import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
-import PrivacyPolicy from './components/PrivacyPolicy';
-import Terms from './components/Terms';
-import RefundPolicy from './components/RefundPolicy';
 import RentCollection from './components/RentCollection';
 import TenantOnboarding from './components/TenantOnboarding';
 import DemoDeck from './components/DemoDeck';
@@ -30,6 +27,10 @@ import PropertySearch from './pages/PropertySearch';
 import PropertyDetails from './pages/PropertyDetails';
 import ListYourProperty from './pages/ListYourProperty';
 import Careers from './pages/Careers';
+import LegalDocPage from './pages/LegalDocPage';
+import LegalHubPage from './pages/LegalHubPage';
+import ContactPage from './pages/ContactPage';
+import DeleteAccountPage from './pages/DeleteAccountPage';
 
 // Helper component to scroll to top on route navigation
 function ScrollToTop() {
@@ -93,9 +94,19 @@ function App() {
 
         {/* Static & Legal */}
         <Route path="/demo" element={<DemoDeck />} />
-        <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/refund-policy" element={<RefundPolicy />} />
+        <Route path="/privacy-policy" element={<LegalHubPage type="privacy" />} />
+        <Route path="/privacy-policy/owners" element={<LegalDocPage docKey="privacy-owners" />} />
+        <Route path="/privacy-policy/tenants" element={<LegalDocPage docKey="privacy-tenants" />} />
+        <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+        <Route path="/refund-policy" element={<LegalHubPage type="refund" />} />
+        <Route path="/refund-policy/owners" element={<LegalDocPage docKey="refund-owners" />} />
+        <Route path="/refund-policy/tenants" element={<LegalDocPage docKey="refund-tenants" />} />
+        <Route path="/refund" element={<Navigate to="/refund-policy" replace />} />
+        <Route path="/terms" element={<LegalHubPage type="terms" />} />
+        <Route path="/terms/owners" element={<LegalDocPage docKey="terms-owners" />} />
+        <Route path="/terms/tenants" element={<LegalDocPage docKey="terms-tenants" />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/delete-account" element={<DeleteAccountPage />} />
 
         {/* Dynamic Tenant & RentOk-Compatible Billing Routes */}
         <Route path="/rent-collection/:id" element={<RentCollection />} />

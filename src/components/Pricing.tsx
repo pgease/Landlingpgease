@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Check, ArrowRight, Loader2 } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { plansApi, ProPlanCatalog } from '../services/plansApi';
 
 interface PricingProps {
@@ -107,9 +107,16 @@ export default function Pricing({ onBookDemo }: PricingProps = {}) {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 text-xs text-slate-500 text-center">
+              Fees are non-refundable except duplicate or failed charges. See{' '}
+              <a href="/refund-policy/owners" className="text-[#008080] font-semibold underline">
+                Refund Policy
+              </a>
+              .
+            </p>
             <a
               href={SIGNUP_URL}
-              className="mt-8 flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 transition-colors"
+              className="mt-3 flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 transition-colors"
             >
               Get started
               <ArrowRight className="h-4 w-4" />
