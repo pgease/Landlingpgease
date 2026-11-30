@@ -6,51 +6,40 @@ interface FinalCTAProps {
 
 export default function FinalCTA({ onBookDemo }: FinalCTAProps) {
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 relative overflow-hidden">
-      {/* Subtle pattern */}
-      <div className="absolute inset-0 opacity-[0.03]" aria-hidden="true">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-          backgroundSize: '40px 40px',
-        }} />
-      </div>
+    <section id="get-started" className="relative overflow-hidden bg-slate-950 py-24 md:py-32 scroll-mt-24">
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(0,128,128,0.35),transparent_70%)]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.06] [background-image:radial-gradient(circle,#ffffff_1px,transparent_1px)] [background-size:24px_24px]"
+      />
 
-      {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl" aria-hidden="true" />
-
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white p-1.5 mx-auto mb-5 shadow-lg">
-          <img
-            src="/mascot/ease-buddy-thumbsup.jpg"
-            alt="Ease Buddy mascot"
-            loading="lazy"
-            className="w-full h-full object-contain mix-blend-multiply"
-          />
-        </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight text-balance">
-          Run Your PG Business Like a Business,{' '}
-          <span className="text-brand-400">Not a Headache.</span>
+      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-300 mb-4">Get started today</p>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.15] text-white text-balance">
+          Run your PG business like a business,{' '}
+          <span className="text-teal-300">not a headache.</span>
         </h2>
-
-        <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
-          Just launched — built with PG owners, for PG owners. Switch from WhatsApp and notebooks to dedicated PG &amp; hostel software.
+        <p className="mt-6 text-base md:text-lg text-slate-300 max-w-xl mx-auto">
+          Move from WhatsApp groups and notebooks to one dedicated system for your PG or hostel.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href="#pricing"
-            className="inline-flex justify-center items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-brand-500 transition-all shadow-lg shadow-brand-600/30"
+            className="inline-flex justify-center items-center gap-2 rounded-xl bg-[#008080] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(0,128,128,0.7)] hover:bg-[#009494] transition-colors"
           >
-            Get Started
-            <ArrowRight className="h-5 w-5" />
+            Get started
+            <ArrowRight className="h-4 w-4" />
           </a>
           <button
+            type="button"
             onClick={onBookDemo}
-            className="inline-flex justify-center items-center gap-2 bg-white/10 text-white px-8 py-4 rounded-xl text-lg font-semibold border border-white/20 hover:bg-white/20 transition-all backdrop-blur-sm"
+            className="inline-flex justify-center items-center gap-2 rounded-xl bg-white/5 px-6 py-3.5 text-[15px] font-semibold text-white ring-1 ring-white/20 hover:bg-white/10 transition-colors"
           >
-            Book a FREE Demo
+            Book a free demo
           </button>
         </div>
+        <p className="mt-6 text-sm text-slate-400">₹29 per bed / month + GST · Free for tenants</p>
       </div>
     </section>
   );

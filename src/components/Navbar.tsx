@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const navLinks = [
-  { href: '/find-properties', label: 'Find Properties', isInternal: true },
+  { href: '/find-properties', label: 'Find properties', isInternal: true },
   { href: '/#features', label: 'Features', isInternal: false },
   { href: '/#pricing', label: 'Pricing', isInternal: false },
   { href: '/blog', label: 'Blog', isInternal: true },
@@ -109,16 +109,16 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
                 onClick={onBookDemo}
                 className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors"
               >
-                Book Demo
+                Book a demo
               </button>
             )}
 
-            {/* Post Your Property for Free Button */}
+            {/* Post your property for free Button */}
             <Link
               to="/list-your-property"
               className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#008080] hover:bg-[#006666] active:bg-[#005252] rounded-lg transition-colors shadow-sm"
             >
-              Post Your Property for Free
+              Post your property for free
             </Link>
           </div>
 
@@ -191,7 +191,7 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
                   }}
                   className="block w-full px-4 py-2.5 text-center text-slate-700 font-semibold rounded-lg border border-slate-200 text-sm hover:bg-slate-50"
                 >
-                  Book Demo
+                  Book a demo
                 </button>
               )}
               <Link
@@ -199,7 +199,7 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
                 className="block px-4 py-2.5 text-center text-white bg-[#008080] hover:bg-[#006666] active:bg-[#005252] rounded-lg font-semibold text-sm shadow-sm"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Post Your Property for Free
+                Post your property for free
               </Link>
             </div>
           </div>

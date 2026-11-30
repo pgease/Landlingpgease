@@ -81,34 +81,34 @@ export default function Pricing({ onBookDemo }: PricingProps = {}) {
   const selected = catalog.cycles.find((item) => item.cycle === cycle) || catalog.cycles[0];
 
   return (
-    <section id="pricing" className="py-20 md:py-28 bg-white scroll-mt-20">
+    <section id="pricing" className="py-20 md:py-28 bg-slate-50 border-t border-slate-100 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-3">Pricing</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">One simple plan. Free for tenants.</h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            One dedicated plan for PG &amp; hostel owners, priced per bed (+18% GST). Tenants never pay PG Ease.
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#008080] mb-3">Pricing</p>
+          <h2 className="text-3xl md:text-[2.5rem] font-bold tracking-tight leading-tight text-slate-900 text-balance">Simple, transparent pricing</h2>
+          <p className="mt-4 text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
+            One plan for PG and hostel owners, priced per bed. Tenants never pay.
           </p>
         </div>
 
         <div className="flex justify-center mb-8">
-          <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-1">
+          <div className="inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             {(['monthly', 'yearly'] as const).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setCycle(key)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
-                  cycle === key ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                  cycle === key ? 'bg-[#008080] text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                {key === 'monthly' ? 'Monthly' : 'Yearly (2 months free)'}
+                {key === 'monthly' ? 'Monthly' : 'Yearly · 2 months free'}
               </button>
             ))}
           </div>
         </div>
 
-        <article className="relative max-w-xl mx-auto rounded-3xl border-2 border-brand-500 bg-white p-8 sm:p-10 shadow-xl">
+        <article className="relative max-w-xl mx-auto rounded-3xl bg-white p-8 sm:p-10 ring-2 ring-[#008080] shadow-[0_24px_60px_-24px_rgba(0,128,128,0.45)]">
           {catalog.offer.enabled && catalog.offer.badge && (
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-600 text-white text-[11px] font-extrabold px-4 py-1 rounded-full shadow-md">
               {catalog.offer.badge}
@@ -158,30 +158,30 @@ export default function Pricing({ onBookDemo }: PricingProps = {}) {
           </p>
           <a
             href={SIGNUP_URL}
-            className="mt-3 flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 transition-colors"
+            className="mt-3 flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#008080] text-white text-[15px] font-semibold hover:bg-[#006B6B] transition-colors"
           >
             Get started
             <ArrowRight className="h-4 w-4" />
           </a>
         </article>
 
-        <div className="mt-12 max-w-4xl mx-auto rounded-3xl border-2 border-brand-500/20 bg-slate-900 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 max-w-4xl mx-auto rounded-3xl bg-slate-900 ring-1 ring-slate-800 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h4 className="text-xl font-bold">Want your own branded PG &amp; hostel app?</h4>
+            <h4 className="text-xl font-bold">Need a branded app for your PG or hostel?</h4>
             <p className="text-sm text-slate-300 max-w-xl mt-1">
-              White-label apps and private domains are available for PG &amp; hostel operators.
+              White-label apps on your own domain are available for larger PG and hostel operators.
             </p>
           </div>
           {onBookDemo ? (
             <button type="button" onClick={onBookDemo} className="shrink-0 px-6 py-3.5 rounded-xl bg-white text-slate-950 font-bold text-sm">
-              Enquire white-label
+              Talk to us
             </button>
           ) : (
             <a
               href="https://wa.me/917701953356?text=Hi%2C%20I%20am%20interested%20in%20a%20white-label%20app"
               className="shrink-0 px-6 py-3.5 rounded-xl bg-white text-slate-950 font-bold text-sm"
             >
-              Enquire white-label
+              Talk to us
             </a>
           )}
         </div>
