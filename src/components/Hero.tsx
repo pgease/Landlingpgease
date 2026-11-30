@@ -12,9 +12,9 @@ export default function Hero({ onBookDemo }: HeroProps) {
   return (
     <section className="relative pt-24 pb-16 md:pt-28 md:pb-20 hero-bg overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left — Copy */}
-          <div className="lg:col-span-7 max-w-2xl min-w-0">
+          <div className="col-span-1 lg:col-span-7 max-w-2xl min-w-0">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#008080] text-xs font-semibold mb-5 tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-[#008080] animate-pulse" />
               Just launched · Only for PGs &amp; Hostels
@@ -91,7 +91,7 @@ export default function Hero({ onBookDemo }: HeroProps) {
           </div>
 
           {/* Right — Ease Buddy Mascot */}
-          <div className="lg:col-span-5 relative flex justify-center lg:justify-end min-w-0">
+          <div className="col-span-1 lg:col-span-5 relative flex justify-center lg:justify-end min-w-0">
             <div className="relative flex flex-col items-center max-w-full">
               {/* Soft teal radial glow behind mascot */}
               <div
