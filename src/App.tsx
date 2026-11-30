@@ -2,24 +2,16 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-route
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TrustSignals from './components/TrustSignals';
 import ProblemSection from './components/ProblemSection';
 import SolutionSection from './components/SolutionSection';
 import ProductScreenshots from './components/ProductScreenshots';
-import MobileApp from './components/MobileApp';
-import HowItWorks from './components/HowItWorks';
 import Pricing from './components/Pricing';
-import Testimonials from './components/Testimonials';
+import FAQ from './components/FAQ';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
-import RentCollection from './components/RentCollection';
-import TenantOnboarding from './components/TenantOnboarding';
-import DemoDeck from './components/DemoDeck';
 import BookDemoModal from './components/BookDemoModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { WishlistProvider } from './context/WishlistContext';
-
-import FeaturedPropertiesSection from './components/FeaturedPropertiesSection';
 
 // New Pages
 import BlogList from './pages/BlogList';
@@ -52,18 +44,15 @@ function Home() {
       <Navbar onBookDemo={() => setIsDemoOpen(true)} />
       <main>
         <Hero onBookDemo={() => setIsDemoOpen(true)} />
-        <TrustSignals />
-        <FeaturedPropertiesSection />
         <ProblemSection />
         <SolutionSection />
         <ProductScreenshots />
-        <MobileApp />
-        <HowItWorks />
         <Pricing onBookDemo={() => setIsDemoOpen(true)} />
-        <Testimonials />
+        <FAQ />
         <FinalCTA onBookDemo={() => setIsDemoOpen(true)} />
       </main>
       <Footer />
+      <FloatingWhatsApp />
       <BookDemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
     </div>
   );

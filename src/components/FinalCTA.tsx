@@ -19,9 +19,14 @@ export default function FinalCTA({ onBookDemo }: FinalCTAProps) {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl" aria-hidden="true" />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <img
+          src="/mascot/pgease-mascot.png"
+          alt="PG Ease mascot"
+          className="w-20 h-20 rounded-2xl bg-white p-1.5 object-contain mx-auto mb-5 shadow-lg"
+        />
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight text-balance">
-          Stop Managing Your PG on{' '}
-          <span className="text-brand-400">WhatsApp and Notebooks.</span>
+          Run Your PG Business Like a Business,{' '}
+          <span className="text-brand-400">Not a Headache.</span>
         </h2>
 
         <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10">

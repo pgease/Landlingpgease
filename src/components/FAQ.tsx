@@ -18,6 +18,14 @@ const faqs = [
     question: 'How does PG Ease help automate PG operations?',
     answer: 'PG Ease automates rent collection (UPI), rent reminders (WhatsApp), late fee calculation, rent receipts, complaint assignment to staff, and reporting. You get a real-time dashboard for occupancy and dues, reducing manual work and errors.',
   },
+  {
+    question: 'Is PG Ease free for tenants?',
+    answer: 'Yes. Tenants never pay PG Ease. They get a dedicated app to view dues, download payment receipts, complete Aadhaar verification (KYC), sign digital rent agreements, and raise complaints.',
+  },
+  {
+    question: 'What is included in the yearly plan?',
+    answer: 'With the yearly plan, you get 2 months free, priority customer support, and a dedicated account manager.',
+  },
 ];
 
 export default function FAQ() {
