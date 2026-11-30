@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Play, MapPin, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Play, MapPin, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface HeroProps {
@@ -10,97 +10,106 @@ export default function Hero({ onBookDemo }: HeroProps) {
   const [searchCity, setSearchCity] = useState('');
 
   return (
-    <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 hero-bg overflow-hidden">
+    <section className="relative pt-24 pb-16 md:pt-28 md:pb-20 hero-bg overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left — Copy */}
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold mb-5 tracking-wide uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse" />
-              Just Launched — Only for PGs &amp; Hostels
+          <div className="lg:col-span-7 max-w-2xl min-w-0">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#008080] text-xs font-semibold mb-5 tracking-wide">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#008080] animate-pulse" />
+              Just launched · Only for PGs &amp; Hostels
             </div>
 
             {/* Fallback headline: "India's dedicated PG & hostel management software" */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-slate-900 leading-[1.15] tracking-tight mb-5 text-balance">
-              India&apos;s first and only management software made dedicatedly for{' '}
-              <span className="gradient-text">PG &amp; hostel owners.</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 leading-[1.15] tracking-tight mb-4">
+              India&apos;s first &amp; only PG and{' '}
+              <span className="gradient-text">Hostel Management Software</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-3 max-w-lg">
-              Not for rentals, apartments, hotels or guest houses — only PGs and hostels.
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-2.5 max-w-xl">
+              Made dedicatedly for PG &amp; hostel owners — not rentals, apartments, hotels or guest houses.
             </p>
-            <p className="text-sm sm:text-base font-semibold text-[#008080] mb-7">
+            <p className="text-sm sm:text-base font-semibold text-[#008080] mb-6">
               Run your PG business like a business, not a headache.
             </p>
+
+            {/* Single Price Chip in Hero */}
+            <div className="mb-6">
+              <span className="inline-flex items-center gap-2 rounded-xl bg-teal-50/90 border border-teal-200 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800">
+                <span>
+                  <span className="line-through text-slate-400 mr-1.5">₹49</span>
+                  <span className="text-[#008080] font-extrabold">₹29</span> per bed/month
+                </span>
+                <span className="text-slate-300">·</span>
+                <span className="text-emerald-700 font-bold">Free for tenants</span>
+              </span>
+            </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
               <a
                 href="#pricing"
-                className="inline-flex justify-center items-center gap-2 bg-brand-600 text-white px-7 py-3.5 rounded-xl text-base font-semibold hover:bg-brand-700 transition-all shadow-lg shadow-brand-600/20 hover:shadow-xl hover:shadow-brand-600/30"
+                className="inline-flex justify-center items-center gap-2 bg-[#008080] text-white px-7 py-3.5 rounded-xl text-base font-semibold hover:bg-[#006B6B] transition-all shadow-lg shadow-teal-700/20"
               >
-                Start Now
+                Get Started
                 <ArrowRight className="h-4 w-4" />
               </a>
               <button
+                type="button"
                 onClick={onBookDemo}
-                className="inline-flex justify-center items-center gap-2 bg-white text-slate-700 px-7 py-3.5 rounded-xl text-base font-semibold border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all"
+                className="inline-flex justify-center items-center gap-2 bg-white text-slate-700 px-7 py-3.5 rounded-xl text-base font-semibold border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all cursor-pointer"
               >
-                <Play className="h-4 w-4 text-brand-600" />
+                <Play className="h-4 w-4 text-[#008080]" />
                 Book FREE Demo
               </button>
             </div>
 
             {/* Tenant Quick PG Finder Box */}
-            <div className="p-3 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-md flex flex-col sm:flex-row items-center gap-2 mb-4">
+            <div className="p-2.5 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center gap-2 max-w-xl">
               <div className="flex-1 w-full flex items-center gap-2 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200">
-                <MapPin className="w-4 h-4 text-teal-600 shrink-0" />
+                <MapPin className="w-4 h-4 text-[#008080] shrink-0" />
                 <select
                   value={searchCity}
                   onChange={(e) => setSearchCity(e.target.value)}
+                  aria-label="Select city to find PGs"
                   className="bg-transparent text-xs font-semibold text-slate-700 outline-none w-full cursor-pointer"
                 >
-                  <option value="">Search all Delhi NCR</option>
-                  <option value="Noida">Noida (Sector 62, 63)</option>
-                  <option value="Gurgaon">Gurugram (DLF Phase 1, Cyber City)</option>
-                  <option value="Delhi">Delhi (Satya Niketan, South Campus)</option>
+                  <option value="">Find PGs across all cities</option>
+                  <option value="Noida">Noida</option>
+                  <option value="Gurgaon">Gurugram</option>
+                  <option value="Delhi">Delhi</option>
                 </select>
               </div>
 
               <Link
                 to={searchCity ? `/find-properties?city=${searchCity}` : '/find-properties'}
-                className="w-full sm:w-auto px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shrink-0 shadow-sm"
+                className="w-full sm:w-auto px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shrink-0"
               >
                 <Search className="w-3.5 h-3.5" />
-                <span>Explore Stays</span>
+                <span>Find Properties</span>
               </Link>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
-              <span className="inline-flex items-center gap-1.5 font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-lg">
-                ₹29/bed/month • Free for Tenants
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Aadhaar KYC &amp; Digital Rent Agreements • Zero brokerage</span>
-              </span>
             </div>
           </div>
 
-          {/* Right — PG Ease Mascot */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="absolute -top-8 -right-8 w-72 h-72 bg-brand-100/50 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative z-10 max-w-sm w-full rounded-3xl border border-teal-100 bg-white p-6 shadow-xl text-center">
-              <img
-                src="/mascot/pgease-mascot.png"
-                alt="PG Ease friendly mascot for PG and hostel owners"
-                className="w-56 h-56 sm:w-64 sm:h-64 object-contain mx-auto"
+          {/* Right — Ease Buddy Mascot */}
+          <div className="lg:col-span-5 relative flex justify-center lg:justify-end min-w-0">
+            <div className="relative flex flex-col items-center max-w-full">
+              {/* Soft teal radial glow behind mascot */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 m-auto w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-[radial-gradient(circle,rgba(0,128,128,0.18)_0%,rgba(20,184,166,0.08)_50%,transparent_72%)] blur-xl pointer-events-none"
               />
-              <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                <span className="font-semibold text-[#008080]">Built for PG &amp; Hostel Owners</span>
-                <span className="font-bold text-slate-900">
-                  <span className="line-through text-slate-400 mr-1">₹49</span>₹29/bed
-                </span>
+
+              {/* Speech bubble */}
+              <div className="relative z-10 mb-2 rounded-2xl bg-white border border-teal-200 px-4 py-2 shadow-md text-xs sm:text-sm font-bold text-slate-800">
+                Hi! I&apos;m Ease Buddy 👋
+                <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-teal-200 rotate-45" />
               </div>
+
+              <img
+                src="/mascot/ease-buddy-hero.jpg"
+                alt="Ease Buddy, the friendly PG Ease mascot for PG and hostel owners"
+                className="relative z-10 w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 object-contain mix-blend-multiply select-none"
+              />
             </div>
           </div>
         </div>

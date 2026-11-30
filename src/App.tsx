@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProblemSection from './components/ProblemSection';
 import SolutionSection from './components/SolutionSection';
+import FeaturedPropertiesSection from './components/FeaturedPropertiesSection';
 import ProductScreenshots from './components/ProductScreenshots';
 import Pricing from './components/Pricing';
 import FAQ from './components/FAQ';
@@ -49,6 +50,7 @@ function Home() {
         <Hero onBookDemo={() => setIsDemoOpen(true)} />
         <ProblemSection />
         <SolutionSection />
+        <FeaturedPropertiesSection />
         <ProductScreenshots />
         <Pricing onBookDemo={() => setIsDemoOpen(true)} />
         <FAQ />
