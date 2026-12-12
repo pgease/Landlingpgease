@@ -5,7 +5,6 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
-  ExternalLink,
   MessageCircle,
   Sparkles,
   Video,
@@ -27,6 +26,7 @@ export default function BookDemoPage() {
   const [searchParams] = useSearchParams();
   const embedContainerRef = useRef<HTMLDivElement | null>(null);
   const [embedStatus, setEmbedStatus] = useState<'loading' | 'ready' | 'fallback'>('loading');
+  const [retryKey, setRetryKey] = useState(0);
 
   const prefill = useMemo(
     () => ({
@@ -37,16 +37,6 @@ export default function BookDemoPage() {
     }),
     [searchParams],
   );
-
-  const directCalUrl = useMemo(() => {
-    const qs = new URLSearchParams();
-    qs.set('timeZone', 'Asia/Kolkata');
-    if (prefill.name) qs.set('name', prefill.name);
-    if (prefill.phone) qs.set('whatsapp', prefill.phone);
-    if (prefill.pgName) qs.set('pgName', prefill.pgName);
-    if (prefill.city) qs.set('city', prefill.city);
-    return `https://cal.com/${CALCOM_LINK}?${qs.toString()}`;
-  }, [prefill]);
 
   const fallbackWhatsAppUrl = useMemo(() => {
     const parts = [
@@ -70,6 +60,7 @@ export default function BookDemoPage() {
 
     const mountCalInline = () => {
       if (cancelled || !embedContainerRef.current) return;
+      embedContainerRef.current.innerHTML = '';
       try {
         (function (C: any, A: string, L: string) {
           const p = function (a: any, ar: any) {
@@ -167,7 +158,7 @@ export default function BookDemoPage() {
       cancelled = true;
       window.clearTimeout(fallbackTimer);
     };
-  }, [prefill]);
+  }, [prefill, retryKey]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
@@ -254,15 +245,6 @@ export default function BookDemoPage() {
                   <Calendar className="h-4 w-4 text-[#008080]" />
                   <span>Select Date &amp; Time (IST)</span>
                 </div>
-                <a
-                  href={directCalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#008080] hover:underline"
-                >
-                  <span>Open in new tab</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
 
               {embedStatus === 'loading' && (
@@ -282,20 +264,22 @@ export default function BookDemoPage() {
                       Unable to load the inline calendar here
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Your browser or network may be blocking third-party embeds. You can open the
-                      Cal.com booking page directly or confirm a slot with us on WhatsApp.
+                      The calendar could not load here. Please check your internet connection and try
+                      again, or confirm a slot with us on WhatsApp.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                    <a
-                      href={directCalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmbedStatus('loading');
+                        setRetryKey((k) => k + 1);
+                      }}
                       className="inline-flex items-center gap-2 rounded-xl bg-[#008080] hover:bg-[#006B6B] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors"
                     >
                       <Calendar className="h-4 w-4" />
-                      <span>Open Cal.com Scheduler</span>
-                    </a>
+                      <span>Try again</span>
+                    </button>
                     <a
                       href={fallbackWhatsAppUrl}
                       target="_blank"
