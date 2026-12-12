@@ -28,6 +28,7 @@ import LegalDocPage from './pages/LegalDocPage';
 import LegalHubPage from './pages/LegalHubPage';
 import ContactPage from './pages/ContactPage';
 import DeleteAccountPage from './pages/DeleteAccountPage';
+import BookDemoPage from './pages/BookDemoPage';
 
 // Helper component to scroll to top on route navigation
 function ScrollToTop() {
@@ -90,6 +91,7 @@ function App() {
 
         {/* Static & Legal */}
         <Route path="/demo" element={<DemoDeck />} />
+        <Route path="/book-demo" element={<BookDemoPage />} />
         <Route path="/privacy-policy" element={<LegalHubPage type="privacy" />} />
         <Route path="/privacy-policy/owners" element={<LegalDocPage docKey="privacy-owners" />} />
         <Route path="/privacy-policy/tenants" element={<LegalDocPage docKey="privacy-tenants" />} />

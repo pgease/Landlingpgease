@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, MapPin, Loader2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Calendar, X, MapPin, Loader2 } from 'lucide-react';
 
 interface BookDemoModalProps {
   isOpen: boolean;
@@ -7,6 +8,7 @@ interface BookDemoModalProps {
 }
 
 export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
+  const navigate = useNavigate();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [pgName, setPgName] = useState('');
@@ -71,11 +73,14 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
       return;
     }
 
-    const message = `Hello PG Ease Team! I would like to book a FREE demo.\n\nHere are my details:\n• Name: ${name}\n• Phone: ${phone}\n• PG Name: ${pgName}\n• Location: ${location}`;
-    const waUrl = `https://wa.me/917701953356?text=${encodeURIComponent(message)}`;
-    
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    const qs = new URLSearchParams({
+      name: name.trim(),
+      phone: phoneDigits,
+      pg: pgName.trim(),
+      city: location.trim(),
+    });
     onClose();
+    navigate(`/book-demo?${qs.toString()}`);
   };
 
   return (
@@ -105,7 +110,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
           <div className="mb-6">
             <h2 className="text-2xl font-bold text-slate-900">Book a Free Demo</h2>
             <p className="text-slate-500 text-sm mt-1">
-              Fill in your details to connect with us on WhatsApp.
+              Enter your details and pick a free 30-minute IST slot.
             </p>
           </div>
 
@@ -187,9 +192,10 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
             <button
               type="submit"
-              className="w-full mt-2 py-3 px-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow-md transition-colors flex items-center justify-center gap-2 text-sm"
+              className="w-full mt-2 py-3 px-4 bg-[#008080] hover:bg-[#006B6B] text-white font-semibold rounded-lg shadow-md transition-colors flex items-center justify-center gap-2 text-sm"
             >
-              Get Demo on WhatsApp
+              <Calendar className="h-4 w-4" />
+              Choose a Free Time Slot
             </button>
           </form>
         </div>
