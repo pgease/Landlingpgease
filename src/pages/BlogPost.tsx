@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { supportWhatsAppUrl } from '../config/links';
 import {
   Calendar,
   Clock,
@@ -270,7 +271,7 @@ export default function BlogPost() {
                       Get PG Ease Software
                     </Link>
                     <a
-                      href="https://wa.me/917701953356"
+                      href={supportWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-5 py-2.5 bg-teal-700/50 hover:bg-teal-700 text-white text-sm font-semibold rounded-xl border border-white/20 transition-colors"

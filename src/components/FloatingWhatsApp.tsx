@@ -1,10 +1,12 @@
+import { SUPPORT_WHATSAPP_NUMBER } from '../config/links';
+
 interface FloatingWhatsAppProps {
   phoneNumber?: string;
   defaultMessage?: string;
 }
 
 export default function FloatingWhatsApp({
-  phoneNumber = '917701953356',
+  phoneNumber = SUPPORT_WHATSAPP_NUMBER,
   defaultMessage = 'Hi PG Ease team, I would like to know more about PG Ease.',
 }: FloatingWhatsAppProps) {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { supportWhatsAppUrl } from '../config/links';
 import {
   Smartphone,
   Globe,
@@ -234,7 +235,7 @@ export default function WhiteLabelSection({ onBookDemo }: WhiteLabelSectionProps
                 </button>
 
                 <a
-                  href="https://wa.me/917701953356?text=Hi%20PG%20Ease%20team,%20I%20am%20interested%20in%20a%20White-Label%20solution%20for%20my%20PG/Hostel."
+                  href={supportWhatsAppUrl('Hi PG Ease team, I am interested in a White-Label solution for my PG/Hostel.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition-all border border-slate-700"

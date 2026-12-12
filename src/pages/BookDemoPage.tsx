@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { supportWhatsAppUrl } from '../config/links';
 import {
   Calendar,
   CheckCircle2,
@@ -55,7 +56,7 @@ export default function BookDemoPage() {
       prefill.pgName ? `PG Name: ${prefill.pgName}` : '',
       prefill.city ? `City: ${prefill.city}` : '',
     ].filter(Boolean);
-    return `https://wa.me/917701953356?text=${encodeURIComponent(parts.join('\n'))}`;
+    return supportWhatsAppUrl(parts.join('\n'));
   }, [prefill]);
 
   useEffect(() => {

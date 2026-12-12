@@ -1,4 +1,5 @@
 import { useState, useRef, KeyboardEvent } from 'react';
+import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
 import {
   Printer,
   ChevronRight,
@@ -2589,13 +2590,13 @@ export default function DemoDeck() {
                 </a>
 
                 <a
-                  href="https://wa.me/917701953356"
+                  href={supportWhatsAppUrl()}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 text-teal-100 hover:text-white transition-colors"
                 >
                   <Phone className="w-4 h-4 text-teal-200 shrink-0" />
-                  <span>+91 77019 53356 (Call / WhatsApp)</span>
+                  <span>{SUPPORT_PHONE_DISPLAY} (Call / WhatsApp)</span>
                 </a>
               </div>
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import { plansApi, ProPlanCatalog } from '../services/plansApi';
+import { supportWhatsAppUrl } from '../config/links';
 
 interface PricingProps {
   onBookDemo?: () => void;
@@ -178,7 +179,7 @@ export default function Pricing({ onBookDemo }: PricingProps = {}) {
             </button>
           ) : (
             <a
-              href="https://wa.me/917701953356?text=Hi%2C%20I%20am%20interested%20in%20a%20white-label%20app"
+              href={supportWhatsAppUrl('Hi, I am interested in a white-label app')}
               className="shrink-0 px-6 py-3.5 rounded-xl bg-white text-slate-950 font-bold text-sm"
             >
               Talk to us

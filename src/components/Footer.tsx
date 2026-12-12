@@ -1,5 +1,6 @@
 import { Mail, Instagram, Linkedin, Phone, MapPin, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -25,7 +26,7 @@ const socialLinks = [
   },
   {
     icon: WhatsAppIcon,
-    href: 'https://wa.me/917701953356',
+    href: supportWhatsAppUrl(),
     label: 'WhatsApp Us',
   },
 ];
@@ -169,7 +170,7 @@ export default function Footer() {
             </p>
           </a>
           <a
-            href="https://wa.me/917701953356"
+            href={supportWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-start gap-3 rounded-xl bg-slate-800/50 border border-slate-800 hover:border-emerald-500/60 px-4 py-3 transition-colors"
@@ -178,7 +179,7 @@ export default function Footer() {
             <p className="text-xs text-slate-300 leading-relaxed">
               <span className="font-semibold text-white">Call / WhatsApp</span>
               <br />
-              +91 77019 53356
+              {SUPPORT_PHONE_DISPLAY}
             </p>
           </a>
         </div>

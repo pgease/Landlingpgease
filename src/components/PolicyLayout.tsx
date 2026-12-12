@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import Footer from '../components/Footer';
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL } from '../config/links';
 
 interface Section {
   title: string;
@@ -84,10 +85,10 @@ export default function PolicyLayout({ title, lastUpdated, intro, sections }: Po
                 support@pgeease.in
               </a>
               <a
-                href="tel:+917701953356"
+                href={SUPPORT_PHONE_TEL}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white/20 text-white font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30"
               >
-                +91 77019 53356
+                {SUPPORT_PHONE_DISPLAY}
               </a>
             </div>
           </div>

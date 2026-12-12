@@ -1,4 +1,5 @@
 import PolicyLayout from './PolicyLayout';
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL } from '../config/links';
 
 const sections = [
   {
@@ -142,8 +143,8 @@ const sections = [
         </p>
         <p>
           Phone:{' '}
-          <a href="tel:+917701953356" className="text-brand-600 hover:underline">
-            +91 77019 53356
+          <a href={SUPPORT_PHONE_TEL} className="text-brand-600 hover:underline">
+            {SUPPORT_PHONE_DISPLAY}
           </a>
         </p>
       </>

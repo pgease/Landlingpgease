@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Building2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Footer from '../components/Footer';
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL } from '../config/links';
 
 export default function ContactPage() {
   useEffect(() => {
@@ -67,8 +68,8 @@ export default function ContactPage() {
             <Phone className="h-5 w-5 text-[#008080] mt-0.5 shrink-0" />
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Phone / WhatsApp</p>
-              <a href="tel:+917701953356" className="text-base font-semibold text-[#008080] hover:underline">
-                +91 77019 53356
+              <a href={SUPPORT_PHONE_TEL} className="text-base font-semibold text-[#008080] hover:underline">
+                {SUPPORT_PHONE_DISPLAY}
               </a>
             </div>
           </div>
