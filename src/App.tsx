@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProblemSection from './components/ProblemSection';
@@ -13,7 +13,6 @@ import Footer from './components/Footer';
 import RentCollection from './components/RentCollection';
 import TenantOnboarding from './components/TenantOnboarding';
 import DemoDeck from './components/DemoDeck';
-import BookDemoModal from './components/BookDemoModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { WishlistProvider } from './context/WishlistContext';
 
@@ -42,24 +41,23 @@ function ScrollToTop() {
 }
 
 function Home() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 antialiased">
-      <Navbar onBookDemo={() => setIsDemoOpen(true)} />
+      <Navbar onBookDemo={() => navigate('/book-demo')} />
       <main>
-        <Hero onBookDemo={() => setIsDemoOpen(true)} />
+        <Hero onBookDemo={() => navigate('/book-demo')} />
         <ProblemSection />
         <SolutionSection />
         <FeaturedPropertiesSection />
         <ProductScreenshots />
-        <Pricing onBookDemo={() => setIsDemoOpen(true)} />
+        <Pricing onBookDemo={() => navigate('/book-demo')} />
         <FAQ />
-        <FinalCTA onBookDemo={() => setIsDemoOpen(true)} />
+        <FinalCTA onBookDemo={() => navigate('/book-demo')} />
       </main>
       <Footer />
       <FloatingWhatsApp />
-      <BookDemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
     </div>
   );
 }

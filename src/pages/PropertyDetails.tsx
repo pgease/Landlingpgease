@@ -369,7 +369,7 @@ export default function PropertyDetails() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col">
-        <Navbar onBookDemo={() => {}} />
+        <Navbar />
         <div className="flex-1 flex items-center justify-center pt-24">
           <div className="flex flex-col items-center gap-3">
             <div className="w-10 h-10 border-4 border-teal-500 border-t-transparent rounded-full animate-spin" />
@@ -403,7 +403,7 @@ export default function PropertyDetails() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col">
-      <Navbar onBookDemo={() => {}} />
+      <Navbar />
 
       {/* Top Header / Breadcrumb */}
       <div className="pt-20 lg:pt-24 pb-4 bg-white border-b border-slate-100">

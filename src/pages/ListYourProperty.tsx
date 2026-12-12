@@ -739,7 +739,7 @@ export default function ListYourProperty() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
-      <Navbar onBookDemo={() => {}} />
+      <Navbar />
 
       {/* Main content with generous top padding to prevent header clipping */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-24 sm:pt-28 md:pt-32 pb-12">

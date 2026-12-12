@@ -118,7 +118,7 @@ export default function BlogList() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col">
-      <Navbar onBookDemo={() => {}} />
+      <Navbar />
 
       {/* Ultra-Premium Hero Header with Realistic Architectural Cityscape */}
       <div className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-slate-950 text-white">

@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const navLinks = [
   { href: '/find-properties', label: 'Find properties', isInternal: true },
@@ -17,6 +17,8 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const handleBookDemo = onBookDemo ?? (() => navigate('/book-demo'));
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -104,14 +106,12 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
             </a>
 
             {/* Book Demo Button */}
-            {onBookDemo && (
-              <button
-                onClick={onBookDemo}
-                className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors"
-              >
-                Book a demo
-              </button>
-            )}
+            <button
+              onClick={handleBookDemo}
+              className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors"
+            >
+              Book a demo
+            </button>
 
             {/* Post your property for free Button */}
             <Link
@@ -183,17 +183,15 @@ export default function Navbar({ onBookDemo }: NavbarProps) {
               >
                 Login
               </a>
-              {onBookDemo && (
-                <button
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    onBookDemo();
-                  }}
-                  className="block w-full px-4 py-2.5 text-center text-slate-700 font-semibold rounded-lg border border-slate-200 text-sm hover:bg-slate-50"
-                >
-                  Book a demo
-                </button>
-              )}
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  handleBookDemo();
+                }}
+                className="block w-full px-4 py-2.5 text-center text-slate-700 font-semibold rounded-lg border border-slate-200 text-sm hover:bg-slate-50"
+              >
+                Book a demo
+              </button>
               <Link
                 to="/list-your-property"
                 className="block px-4 py-2.5 text-center text-white bg-[#008080] hover:bg-[#006666] active:bg-[#005252] rounded-lg font-semibold text-sm shadow-sm"

@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   ArrowDown,
@@ -17,7 +18,6 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import BookDemoModal from '../components/BookDemoModal';
 
 const COMPANY_STATS = [
   {
@@ -83,7 +83,7 @@ const CORE_VALUES = [
 ];
 
 export default function Careers() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const navigate = useNavigate();
 
   // Dynamic SEO title & meta description management
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function Careers() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col antialiased">
       {/* Top Navigation */}
-      <Navbar onBookDemo={() => setIsDemoOpen(true)} />
+      <Navbar onBookDemo={() => navigate('/book-demo')} />
 
       <main className="flex-1">
         {/* 1. HERO SECTION */}
@@ -336,9 +336,6 @@ export default function Careers() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Book Demo Modal */}
-      <BookDemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
     </div>
   );
 }

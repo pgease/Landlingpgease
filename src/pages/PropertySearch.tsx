@@ -456,7 +456,7 @@ export default function PropertySearch() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-      <Navbar onBookDemo={() => {}} />
+      <Navbar />
 
       <div className="pt-24 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
         {/* HEADER & SEARCH BAR */}

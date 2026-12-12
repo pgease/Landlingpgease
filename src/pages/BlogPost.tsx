@@ -99,7 +99,7 @@ export default function BlogPost() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col items-center justify-center">
-        <Navbar onBookDemo={() => {}} />
+        <Navbar />
         <div className="flex flex-col items-center gap-3 pt-24">
           <Loader2 className="w-8 h-8 animate-spin text-teal-600" />
           <p className="text-sm font-medium text-slate-500">Loading article...</p>
@@ -111,7 +111,7 @@ export default function BlogPost() {
   if (!blog) {
     return (
       <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col items-center justify-center p-6">
-        <Navbar onBookDemo={() => {}} />
+        <Navbar />
         <div className="text-center max-w-md bg-white p-8 rounded-3xl shadow-sm border border-slate-200 mt-20">
           <h2 className="text-2xl font-bold text-slate-800 mb-2">Article Not Found</h2>
           <p className="text-sm text-slate-500 mb-6">The blog post you're looking for may have been moved or unpublished.</p>
@@ -130,7 +130,7 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col">
-      <Navbar onBookDemo={() => {}} />
+      <Navbar />
 
       {/* Article Header & Breadcrumbs */}
       <div className="pt-24 lg:pt-32 pb-8 bg-white border-b border-slate-100">
