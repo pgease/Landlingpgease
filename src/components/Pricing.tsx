@@ -2,23 +2,13 @@ import { useState, useEffect } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import { plansApi, ProPlanCatalog } from '../services/plansApi';
 import { supportWhatsAppUrl } from '../config/links';
+import { CORE_FEATURES } from '../config/plan';
 
 interface PricingProps {
   onBookDemo?: () => void;
 }
 
 const SIGNUP_URL = 'https://app.pgease.com/signup';
-
-const CORE_FEATURES = [
-  'Rent collection & automatic reminders',
-  'Tenant management & digital onboarding',
-  'Aadhaar verification (KYC)',
-  'Digital rent agreement',
-  'Rooms & bed occupancy',
-  'Expenses & reports',
-  'Complaints & notices',
-  'Tenant app (free for tenants)',
-];
 
 const YEARLY_BENEFITS = [
   '2 months free on yearly plan',
@@ -27,7 +17,7 @@ const YEARLY_BENEFITS = [
 ];
 
 const DEFAULT_CATALOG: ProPlanCatalog = {
-  name: 'PG Ease Pro',
+  name: 'PG Ease plan',
   gstPercent: 18,
   offer: { enabled: true, badge: 'Launch Price' },
   features: CORE_FEATURES,

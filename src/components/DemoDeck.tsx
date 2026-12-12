@@ -1,5 +1,6 @@
 import { useState, useRef, KeyboardEvent } from 'react';
 import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
+import { CORE_FEATURES } from '../config/plan';
 import {
   Printer,
   ChevronRight,
@@ -602,7 +603,6 @@ export default function DemoDeck() {
 
   // Monthly per-bed pricing calculation
   const litePrice = 29 * numBeds;
-  const proPrice = 49 * numBeds;
 
   // Slug generator for PG website preview
   const pgSlug = pgName
@@ -1798,9 +1798,9 @@ export default function DemoDeck() {
               </div>
             </div>
 
-            {/* 2 SAAS PRICING CARDS (BALANCED HEIGHTS, MODERN TYPOGRAPHY & HIGH-CONVERTING CTAS) */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
-              {/* 1. Lite Plan (RECOMMENDED WITH Launch Plan CORNER RIBBON) */}
+            {/* SINGLE UNIFIED PRICING CARD */}
+            <div className="grid grid-cols-1 gap-8 items-stretch max-w-xl mx-auto">
+              {/* 1. PG Ease plan (Launch Plan) */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#008080] shadow-xl relative flex flex-col justify-between space-y-6 overflow-hidden ring-4 ring-teal-500/10">
                 {/* DIAGONAL CORNER RIBBON: Launch Plan */}
                 <div className="absolute top-0 right-0 w-40 h-40 overflow-hidden pointer-events-none z-10">
@@ -1816,7 +1816,7 @@ export default function DemoDeck() {
                       ⭐ Launch Plan Included
                     </span>
                     <h3 className="text-2xl font-extrabold text-[#013a3c] tracking-tight">
-                      Lite Plan
+                      PG Ease plan
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
                       Zero gateway fee payments via UPI intent, manual verification & full operations
@@ -1849,38 +1849,19 @@ export default function DemoDeck() {
                   {/* Feature Highlights */}
                   <div className="space-y-3 pt-1">
                     <span className="text-[11px] font-black uppercase tracking-wider text-[#00595c] block">
-                      Lite Plan Inclusions:
+                      What&apos;s included:
                     </span>
                     <ul className="space-y-2.5 text-xs text-slate-700">
-                      <li className="flex items-start gap-2.5 font-bold text-slate-900">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span><strong>Launch Plan</strong> on initial signup (₹0 upfront)</span>
-                      </li>
-                      <li className="flex items-start gap-2.5 font-bold text-slate-900">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span><strong>Direct UPI Intent Collection (0% transaction fee)</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2.5 font-bold text-slate-900">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span><strong>Manual Payment Verification (Approve / Reject)</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2.5 font-bold text-slate-900">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span><strong>Personal Dedicated Account Manager</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span><strong>Unlimited Properties & Unlimited Beds</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span>DigiLocker Aadhaar KYC & Electricity Meter Splitter</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
-                        <span>Tenant Mobile App & Real-Time Occupancy Dashboard</span>
-                      </li>
+                      {CORE_FEATURES.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5 font-medium text-slate-800">
+                          <Check className="w-4 h-4 text-[#008080] shrink-0 mt-0.5" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
                     </ul>
+                    <p className="text-[11px] text-slate-500">
+                      Aadhaar verification (KYC) and digital rent agreements use separately purchased credits.
+                    </p>
                   </div>
                 </div>
 
@@ -1894,193 +1875,6 @@ export default function DemoDeck() {
                     Instant activation • No credit card required
                   </p>
                 </div>
-              </div>
-
-              {/* 2. Pro Plan (COMPLETE AUTOMATION & CUSTOM PG WEBSITE) */}
-              <div className="bg-gradient-to-br from-[#004245] via-[#013336] to-[#012224] text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6 relative overflow-hidden border border-teal-700/50">
-                <div className="space-y-5">
-                  {/* Card Header */}
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full inline-block border border-white/15">
-                      Hands-Off Automation
-                    </span>
-                    <h3 className="text-2xl font-extrabold text-white tracking-tight">
-                      Pro Plan
-                    </h3>
-                    <p className="text-xs text-teal-200 leading-relaxed">
-                      Payment gateway, automated settlement & dedicated PG website
-                    </p>
-                  </div>
-
-                  {/* Pricing Display with Dynamic Calculation */}
-                  <div className="bg-white/10 rounded-2xl p-4 border border-white/15 space-y-2.5 backdrop-blur-xs">
-                    <div className="flex items-baseline gap-2">
-                      <span className="line-through text-teal-300/60 text-sm font-bold">₹79</span>
-                      <span className="text-4xl font-black text-white tracking-tight">
-                        ₹29
-                      </span>
-                      <span className="text-xs font-bold text-teal-200">/ bed / month</span>
-                    </div>
-
-                    <div className="bg-black/25 rounded-xl p-3 border border-amber-300/30 shadow-xs space-y-0.5">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 block">
-                        Total Monthly Investment:
-                      </span>
-                      <div className="text-base font-black text-amber-200">
-                        {formatINR(numBeds > 0 ? proPrice : 49 * 70)}{' '}
-                        <span className="text-xs font-bold text-teal-200">
-                          / month ({numBeds > 0 ? numBeds : 70} beds)
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Feature Highlights */}
-                  <div className="space-y-3 pt-1">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 block">
-                      Everything in Lite, plus:
-                    </span>
-                    <ul className="space-y-2.5 text-xs text-teal-100">
-                      <li className="flex items-start gap-2.5 font-bold text-white">
-                        <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                        <span><strong>Dedicated PG Website</strong> ({pgSlug}.pgease.in)</span>
-                      </li>
-                      <li className="flex items-start gap-2.5 font-bold text-white">
-                        <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                        <span><strong>Automated Payment Gateway Collection</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2.5 font-bold text-white">
-                        <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                        <span><strong>Automated Settlement (T+2 Direct Bank Transfer)</strong></span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
-                        <span><strong>Personal Dedicated Account Manager</strong> (Rahul Sharma)</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
-                        <span>Zero manual verification needed</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
-                        <span>Digital Rental Agreement eSign & Automated WhatsApp alerts</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Card Footer CTA */}
-                <div className="pt-4 border-t border-white/15 space-y-2">
-                  <div className="w-full text-center py-3.5 px-4 rounded-xl font-extrabold text-xs bg-white text-[#013a3c] shadow-sm flex items-center justify-center gap-1.5 hover:bg-teal-50 transition-colors cursor-pointer">
-                    <span>Upgrade to Pro Plan</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                  <p className="text-[11px] text-center text-teal-200 font-medium">
-                    Turnkey setup handled by PG Ease engineers
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* SIDE-BY-SIDE PLAN COMPARISON MATRIX TABLE */}
-            <div className="space-y-4 pt-6 border-t border-slate-200">
-              <div className="space-y-1">
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#013a3c]">
-                  Detailed Plan Comparison
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600">
-                  Compare Lite Plan and Pro Plan side-by-side:
-                </p>
-              </div>
-
-              <div className="overflow-x-auto border border-slate-200 rounded-2xl shadow-xs">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
-                      <th className="py-3.5 px-4 font-bold text-slate-900 w-1/2">Feature / Capability</th>
-                      <th className="py-3.5 px-4 font-bold text-center w-1/4 bg-teal-50/70 text-[#008080]">Lite Plan (₹29/bed)</th>
-                      <th className="py-3.5 px-4 font-bold text-center w-1/4 bg-[#00595c] text-white">Pro Plan (₹29/bed)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Launch Plan</td>
-                      <td className="py-3 px-4 text-center font-bold text-emerald-600 bg-teal-50/30">✅ Included on Signup</td>
-                      <td className="py-3 px-4 text-center font-bold text-slate-500">Paid Direct Activation</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Properties & Beds Limit</td>
-                      <td className="py-3 px-4 text-center font-bold text-[#008080] bg-teal-50/30">Unlimited</td>
-                      <td className="py-3 px-4 text-center font-bold text-[#00595c]">Unlimited</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Rent Payment Collection Mode</td>
-                      <td className="py-3 px-4 text-center text-slate-700 bg-teal-50/30">
-                        Direct UPI Intent (0% Fee, Owner Manual Verify)
-                      </td>
-                      <td className="py-3 px-4 text-center font-bold text-emerald-700 bg-emerald-50/50">
-                        ⚡ Automatic Gateway (T+2 Days Bank Settlement)
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Manual Payment Verification (Approve/Reject)</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Included</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Fully Automated</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Personal Dedicated Account Manager</td>
-                      <td className="py-3 px-4 text-center text-emerald-700 font-bold bg-teal-50/30">✅ Rahul Sharma</td>
-                      <td className="py-3 px-4 text-center text-emerald-700 font-bold bg-emerald-50/40">✅ Rahul Sharma</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Dedicated PG Website (Domain)</td>
-                      <td className="py-3 px-4 text-center text-slate-400 bg-teal-50/30">❌</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-amber-50/40">
-                        ✅ Live Day 1 ({pgSlug}.pgease.in)
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">PG Ease Tenant Mobile App</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Included</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Included</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">PG Listing & Tenant Search Leads</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Direct App Leads</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Direct App & Web Leads</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Staff Accounts (Wardens, Cooks)</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Unlimited Roles</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Unlimited Roles</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Digital KYC (Aadhaar/PAN verification)</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ DigiLocker Integrated</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ DigiLocker Integrated</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Legally Valid Digital Rent Agreements</td>
-                      <td className="py-3 px-4 text-center text-slate-500 bg-teal-50/30">Paid Add-on</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Digital eSign Included</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">WhatsApp Rent Reminders & Receipts</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Included</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Automated Instant Receipts</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Electricity Sub-meter Splitter</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Included</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Included</td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-semibold text-slate-800">Tenant Complaint Tracking & Resolution</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold bg-teal-50/30">✅ Included</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 font-bold">✅ Included</td>
-                    </tr>
-                  </tbody>
-                </table>
               </div>
             </div>
 
@@ -2239,9 +2033,7 @@ export default function DemoDeck() {
                       Selected Plan Investment Recap ({numBeds || 0} Beds)
                     </span>
                     <div className="flex items-center gap-4 text-xs font-bold text-slate-800 flex-wrap">
-                      <span>Lite Plan: <strong className="text-[#008080] font-black text-sm">{formatINR(litePrice)}/mo</strong></span>
-                      <span className="text-slate-300">|</span>
-                      <span>Pro Plan: <strong className="text-[#00595c] font-black text-sm">{formatINR(proPrice)}/mo</strong></span>
+                      <span>PG Ease plan: <strong className="text-[#008080] font-black text-sm">{formatINR(litePrice)}/mo</strong></span>
                     </div>
                   </div>
                   <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100/90 px-2.5 py-1 rounded-full border border-emerald-300 shrink-0">
