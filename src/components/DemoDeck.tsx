@@ -1,6 +1,10 @@
 import { useState, useRef, KeyboardEvent } from 'react';
 import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
-import { CORE_FEATURES } from '../config/plan';
+import {
+  CORE_FEATURES,
+  PRICE_PER_BED_MONTHLY,
+  STRIKE_PER_BED_MONTHLY,
+} from '../config/plan';
 import {
   Printer,
   ChevronRight,
@@ -602,12 +606,7 @@ export default function DemoDeck() {
   const numBeds = typeof beds === 'number' && beds > 0 ? beds : 0;
 
   // Monthly per-bed pricing calculation
-  const litePrice = 29 * numBeds;
-
-  // Slug generator for PG website preview
-  const pgSlug = pgName
-    ? pgName.toLowerCase().replace(/[^a-z0-9]/g, '')
-    : 'yourpg';
+  const litePrice = PRICE_PER_BED_MONTHLY * numBeds;
 
   const handlePrint = () => {
     window.print();
@@ -1826,9 +1825,9 @@ export default function DemoDeck() {
                   {/* Pricing Display with Dynamic Calculation */}
                   <div className="bg-gradient-to-br from-teal-50/90 to-emerald-50/70 rounded-2xl p-4 border border-teal-200 space-y-2.5">
                     <div className="flex items-baseline gap-2">
-                      <span className="line-through text-slate-400 text-sm font-bold">₹29</span>
+                      <span className="line-through text-slate-400 text-sm font-bold">₹{STRIKE_PER_BED_MONTHLY}</span>
                       <span className="text-4xl font-black text-[#008080] tracking-tight">
-                        ₹29
+                        ₹{PRICE_PER_BED_MONTHLY}
                       </span>
                       <span className="text-xs font-bold text-slate-600">/ bed / month</span>
                     </div>
@@ -1838,7 +1837,7 @@ export default function DemoDeck() {
                         Total Monthly Investment:
                       </span>
                       <div className="text-base font-black text-emerald-700">
-                        {formatINR(numBeds > 0 ? litePrice : 29 * 70)}{' '}
+                        {formatINR(numBeds > 0 ? litePrice : PRICE_PER_BED_MONTHLY * 70)}{' '}
                         <span className="text-xs font-bold text-slate-500">
                           / month ({numBeds > 0 ? numBeds : 70} beds)
                         </span>

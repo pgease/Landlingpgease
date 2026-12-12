@@ -1,3 +1,8 @@
+export const PRICE_PER_BED_MONTHLY = 29;
+export const STRIKE_PER_BED_MONTHLY = 49;
+export const PRICE_PER_BED_YEARLY = 290;
+export const STRIKE_PER_BED_YEARLY = 490;
+
 export const CORE_FEATURES = [
   'Rent collection & automatic reminders',
   'Tenant management & digital onboarding',

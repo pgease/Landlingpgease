@@ -2,7 +2,13 @@ import { useState, useEffect } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import { plansApi, ProPlanCatalog } from '../services/plansApi';
 import { supportWhatsAppUrl } from '../config/links';
-import { CORE_FEATURES } from '../config/plan';
+import {
+  CORE_FEATURES,
+  PRICE_PER_BED_MONTHLY,
+  STRIKE_PER_BED_MONTHLY,
+  PRICE_PER_BED_YEARLY,
+  STRIKE_PER_BED_YEARLY,
+} from '../config/plan';
 
 interface PricingProps {
   onBookDemo?: () => void;
@@ -25,15 +31,15 @@ const DEFAULT_CATALOG: ProPlanCatalog = {
     {
       cycle: 'monthly',
       label: 'Monthly',
-      pricePerBed: 29,
-      strikePerBed: 49,
+      pricePerBed: PRICE_PER_BED_MONTHLY,
+      strikePerBed: STRIKE_PER_BED_MONTHLY,
       period: 'per bed / month',
     },
     {
       cycle: 'yearly',
       label: 'Yearly',
-      pricePerBed: 290,
-      strikePerBed: 490,
+      pricePerBed: PRICE_PER_BED_YEARLY,
+      strikePerBed: STRIKE_PER_BED_YEARLY,
       period: 'per bed / year',
       note: '2 months free on yearly plan',
     },
@@ -55,8 +61,8 @@ export default function Pricing({ onBookDemo }: PricingProps = {}) {
             features: CORE_FEATURES,
             cycles: next.cycles.map((c) =>
               c.cycle === 'monthly'
-                ? { ...c, pricePerBed: c.pricePerBed || 29, strikePerBed: 49 }
-                : { ...c, strikePerBed: 490, note: '2 months free on yearly plan' },
+                ? { ...c, pricePerBed: c.pricePerBed || PRICE_PER_BED_MONTHLY, strikePerBed: STRIKE_PER_BED_MONTHLY }
+                : { ...c, strikePerBed: STRIKE_PER_BED_YEARLY, note: '2 months free on yearly plan' },
             ),
           });
         }
