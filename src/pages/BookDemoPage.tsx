@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supportWhatsAppUrl } from '../config/links';
 import {
   Calendar,
@@ -13,8 +13,14 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
-const CALCOM_LINK = (import.meta.env.VITE_CALCOM_LINK || 'pg-ease').replace(/^\/+|\/+$/g, '');
+const CALCOM_LINK = (import.meta.env.VITE_CALCOM_LINK || 'pg-ease/30min').replace(/^\/+|\/+$/g, '');
 const CALCOM_NAMESPACE = 'pgease-demo';
+
+if (!CALCOM_LINK.includes('/')) {
+  console.warn(
+    '[BookDemoPage] VITE_CALCOM_LINK has no "/" (e.g. pg-ease/demo); Cal.com will show the event-type picker.',
+  );
+}
 
 declare global {
   interface Window {
@@ -23,31 +29,13 @@ declare global {
 }
 
 export default function BookDemoPage() {
-  const [searchParams] = useSearchParams();
   const embedContainerRef = useRef<HTMLDivElement | null>(null);
   const [embedStatus, setEmbedStatus] = useState<'loading' | 'ready' | 'fallback'>('loading');
   const [retryKey, setRetryKey] = useState(0);
 
-  const prefill = useMemo(
-    () => ({
-      name: searchParams.get('name')?.trim() || '',
-      phone: searchParams.get('phone')?.replace(/\D/g, '').slice(-10) || '',
-      pgName: searchParams.get('pg')?.trim() || '',
-      city: searchParams.get('city')?.trim() || '',
-    }),
-    [searchParams],
+  const fallbackWhatsAppUrl = supportWhatsAppUrl(
+    'Hello PG Ease Team! I would like to book a FREE demo.',
   );
-
-  const fallbackWhatsAppUrl = useMemo(() => {
-    const parts = [
-      'Hello PG Ease Team! I would like to book a FREE demo.',
-      prefill.name ? `Name: ${prefill.name}` : '',
-      prefill.phone ? `Phone: ${prefill.phone}` : '',
-      prefill.pgName ? `PG Name: ${prefill.pgName}` : '',
-      prefill.city ? `City: ${prefill.city}` : '',
-    ].filter(Boolean);
-    return supportWhatsAppUrl(parts.join('\n'));
-  }, [prefill]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -116,15 +104,6 @@ export default function BookDemoPage() {
             layout: 'month_view',
             theme: 'light',
             timeZone: 'Asia/Kolkata',
-            ...(prefill.name ? { name: prefill.name } : {}),
-            ...(prefill.phone
-              ? {
-                  whatsapp: prefill.phone,
-                  attendeePhoneNumber: `+91${prefill.phone}`,
-                }
-              : {}),
-            ...(prefill.pgName ? { pgName: prefill.pgName } : {}),
-            ...(prefill.city ? { city: prefill.city } : {}),
           },
         });
 
@@ -158,7 +137,7 @@ export default function BookDemoPage() {
       cancelled = true;
       window.clearTimeout(fallbackTimer);
     };
-  }, [prefill, retryKey]);
+  }, [retryKey]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
