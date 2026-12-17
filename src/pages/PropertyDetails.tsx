@@ -177,28 +177,23 @@ export default function PropertyDetails() {
             category: 'Common',
           }));
 
-          const rawRules = listing.houseRules || listing.restrictions || [];
-          const rules = rawRules.length > 0 ? rawRules : [
-            'No smoking inside rooms',
-            'Gate closes at 11:00 PM',
-            'Visitors allowed in common lobby only',
-            'Keep common spaces clean',
-          ];
+          const rawRules = listing.houseRules || listing.restrictions || p.houseRules || [];
+          const rules = Array.isArray(rawRules) ? rawRules : [];
 
           const transformed: Property = {
             id: p.id,
             slug: p.propertyCode || p.id,
             name: p.name,
             verified: true,
-            address: p.address || 'Central Location',
-            city: p.cityName || 'Delhi NCR',
-            area: p.address?.split(',')[1]?.trim() || 'Central',
-            contactNumber: p.mobileContactNumber || listing.contactNumber || p.adminPhone || '+91 99905 55580',
-            website: listing.website || p.website || `https://${(p.propertyCode || p.name || 'stay').toLowerCase().replace(/[^a-z0-9]/g, '')}.pgease.com`,
+            address: p.address || '',
+            city: p.cityName || p.city || '',
+            area: p.address?.split(',')[1]?.trim() || '',
+            contactNumber: p.mobileContactNumber || listing.contactNumber || p.contactNumber || '',
+            website: listing.website || p.website || '',
             startingPrice: minPrice,
-            displayPrice: `Starts from ₹${minPrice.toLocaleString('en-IN')}`,
+            displayPrice: minPrice > 0 ? `Starts from ₹${minPrice.toLocaleString('en-IN')}` : 'Contact for price',
             images,
-            sharingTypes: sharingTypes.length > 0 ? sharingTypes : ['Single', 'Double'],
+            sharingTypes: sharingTypes.length > 0 ? sharingTypes : [],
             gender: (p.propertyType && p.propertyType.toLowerCase().includes('girl'))
               ? 'Female'
               : (p.propertyType && p.propertyType.toLowerCase().includes('boy'))
@@ -208,47 +203,45 @@ export default function PropertyDetails() {
             residentType: 'All',
             residentTypeLabel: 'Students & Working Professionals',
             securityDepositPeriod:
-              listing.securityDepositMonths === 1
-                ? '1 Month'
-                : listing.securityDepositMonths === 3
-                ? '3 Month'
-                : '2 Month',
+              listing.securityDepositMonths
+                ? `${listing.securityDepositMonths} Month${listing.securityDepositMonths === 1 ? '' : 's'}`
+                : 'As per agreement',
             about:
               listing.description ||
               p.description ||
-              `Welcome to ${p.name}. Situated at ${p.address || 'a prime location'}, offering modern amenities, fresh hygienic meals, high-speed WiFi, and 24/7 security.`,
+              '',
             rentingTerms: {
-              rent: `₹${minPrice.toLocaleString('en-IN')} / month`,
-              securityDeposit: `${listing.securityDepositMonths || 2} Months Deposit`,
-              lockinPeriod: '1 Month',
-              noticePeriod: `${listing.noticePeriodDays || 30} Days Notice`,
+              rent: minPrice > 0 ? `₹${minPrice.toLocaleString('en-IN')} / month` : 'Contact owner',
+              securityDeposit: listing.securityDepositMonths ? `${listing.securityDepositMonths} Months Deposit` : 'As per agreement',
+              lockinPeriod: 'As per agreement',
+              noticePeriod: listing.noticePeriodDays ? `${listing.noticePeriodDays} Days Notice` : 'As per agreement',
             },
             amenities: formattedAmenities,
             rentPackages: [
-              { name: 'Room Rent (With Food)', price: `₹${minPrice.toLocaleString('en-IN')}`, included: true },
+              { name: 'Room Rent (With Food)', price: minPrice > 0 ? `₹${minPrice.toLocaleString('en-IN')}` : 'Contact owner', included: true },
               { name: '3 Meals Daily', price: 'Included', included: true },
               { name: 'High-speed WiFi', price: 'Included', included: true },
               { name: 'Electricity Bill', price: 'As per meter reading', included: false },
             ],
             rules,
             locationDetails: {
-              latitude: Number(p.latitude) || 28.6139,
-              longitude: Number(p.longitude) || 77.209,
-              landmark: p.address,
+              latitude: Number(p.latitude) || 0,
+              longitude: Number(p.longitude) || 0,
+              landmark: p.address || '',
             },
-            nearbyPlaces: (p.nearbyPlaces || ['Metro Station', 'Market', 'College / IT Park']).map(
+            nearbyPlaces: (p.nearbyPlaces || listing.nearbyLandmarks || []).map(
               (name: string, i: number) => ({
                 name,
-                distance: `${(i + 1) * 300}m`,
+                distance: '',
                 category: i % 2 === 0 ? 'Transit' : 'Utilities',
               })
             ),
             owner: {
-              name: p.adminName || 'Verified Property Host',
-              phone: p.mobileContactNumber || listing.contactNumber || '+91 98765 43210',
-              avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-              bio: `Host at ${p.name} - Dedicated to providing a comfortable, safe, and welcoming living environment for residents.`,
-              experience: '4+ Years Hosting Experience',
+              name: p.adminName || 'Property Host',
+              phone: p.mobileContactNumber || listing.contactNumber || p.contactNumber || '',
+              avatar: '',
+              bio: `Host at ${p.name}`,
+              experience: 'Verified Host',
             },
             availableRooms,
             faqs: [
