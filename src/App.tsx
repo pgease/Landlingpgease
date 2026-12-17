@@ -101,6 +101,8 @@ function App() {
         <Route path="/terms" element={<LegalHubPage type="terms" />} />
         <Route path="/terms/owners" element={<LegalDocPage docKey="terms-owners" />} />
         <Route path="/terms/tenants" element={<LegalDocPage docKey="terms-tenants" />} />
+        <Route path="/terms-conditions" element={<Navigate to="/terms" replace />} />
+        <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/delete-account" element={<DeleteAccountPage />} />
 

@@ -10,6 +10,8 @@ import refundTenantsMd from '../../content/legal/refund-tenants.md?raw';
 import termsOwnersMd from '../../content/legal/terms-owners.md?raw';
 import termsTenantsMd from '../../content/legal/terms-tenants.md?raw';
 
+export const EFFECTIVE_DATE = '17 December 2026';
+
 export type LegalDocKey =
   | 'privacy-owners'
   | 'privacy-tenants'
@@ -78,20 +80,18 @@ const DOCS: Record<LegalDocKey, DocMeta> = {
     canonicalPath: '/terms/owners',
     otherVersionPath: '/terms/tenants',
     otherVersionLabel: 'Tenant version →',
-    description: 'PG Ease Terms of Service for PG Owners (Draft).',
+    description: 'PG Ease Terms of Service for PG Owners.',
     markdown: termsOwnersMd,
-    noindex: true,
   },
   'terms-tenants': {
-    title: 'Terms of Use',
+    title: 'Terms of Service',
     audience: 'For Tenants',
     audienceKey: 'tenants',
     canonicalPath: '/terms/tenants',
     otherVersionPath: '/terms/owners',
     otherVersionLabel: 'Owner version →',
-    description: 'PG Ease Terms of Use for Tenants (Draft).',
+    description: 'PG Ease Terms of Service for Tenants.',
     markdown: termsTenantsMd,
-    noindex: true,
   },
 };
 
@@ -176,7 +176,10 @@ function parseMarkdown(md: string): Block[] {
 
 export default function LegalDocPage({ docKey }: { docKey: LegalDocKey }) {
   const meta = DOCS[docKey];
-  const blocks = useMemo(() => parseMarkdown(meta.markdown), [meta.markdown]);
+  const blocks = useMemo(
+    () => parseMarkdown(meta.markdown.replace(/^Effective date:.*\r?\n+/, '')),
+    [meta.markdown],
+  );
   const toc = useMemo(
     () => blocks.filter((b): b is { type: 'h1' | 'h2' | 'h3'; text: string; id: string } => b.type === 'h1' || b.type === 'h2'),
     [blocks],
@@ -280,8 +283,8 @@ export default function LegalDocPage({ docKey }: { docKey: LegalDocKey }) {
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-[#18212B] mb-3">{meta.title}</h1>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-600">
-              <span>Effective date: 30 November 2026</span>
-              <span>Last updated: 30 November 2026</span>
+              <span>Effective date: {EFFECTIVE_DATE}</span>
+              <span>Last updated: {EFFECTIVE_DATE}</span>
               <Link to={meta.otherVersionPath} className="font-semibold text-[#008080] hover:underline">
                 {meta.otherVersionLabel}
               </Link>

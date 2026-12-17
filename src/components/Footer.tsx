@@ -62,6 +62,7 @@ const linkGroups: { title: string; links: { label: string; to?: string; href?: s
   {
     title: 'Legal',
     links: [
+      { label: 'Terms of Service', to: '/terms' },
       { label: 'Privacy Policy', to: '/privacy-policy' },
       { label: 'Refund & Cancellation', to: '/refund-policy' },
       { label: 'Delete Account', to: '/delete-account' },
